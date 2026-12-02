@@ -2,7 +2,7 @@ service_id,service,document_type,region,why_included,url,collected_on,word_count
 openai,OpenAI (ChatGPT),privacy_policy,US,AI training on content by default with opt-out; pairs with EEA version,https://openai.com/policies/privacy-policy,2026-10-21,4058,ok
 openai,OpenAI (ChatGPT),privacy_policy,EEA,Regional version of the same service,https://openai.com/policies/eu-privacy-policy/,2026-10-21,3857,ok
 linkedin,LinkedIn,privacy_policy,Global,Generative AI training with opt-out; regional rules changed over time,https://www.linkedin.com/legal/privacy-policy,2026-10-19,5139,ok
-meta,Meta (Facebook/Instagram),privacy_policy,Global,AI training on public posts; EU objection form,https://www.facebook.com/privacy/policy/,,21469,ok
+meta,Meta (Facebook/Instagram),privacy_policy,Global,AI training on public posts; EU objection form,https://www.facebook.com/privacy/policy/,2026-10-21,21469,ok
 meta,Meta (Facebook/Instagram),supplemental_notice,US,US state-law rights,https://mbasic.facebook.com/privacy/policy/printable/version/26776488768644674/#annotation-1,2026-10-21,10211,ok
 x,X,privacy_policy,Global,AI (Grok) training on public posts,https://x.com/en/privacy,2026-10-19,5169,ok
 tiktok,TikTok,privacy_policy,US,Separate regional policies; pairs with EEA version,https://www.tiktok.com/legal/page/us/privacy-policy/en,2026-10-19,4255,ok

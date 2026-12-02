@@ -1,0 +1,111 @@
+# PrivacyLens SHACL shapes: the rules a valid flow, policy and vocabulary concept must follow.
+# Validated by pipeline/validate_shacl.py against ontology/privacylens.ttl + data/rdf/flows.ttl.
+#
+# Violations = the data breaks the schema (an extraction or loading bug).
+# Warnings   = the data is valid, but the policy leaves something out (a disclosure gap).
+
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix pl:   <https://privacylens.example.org/ontology#> .
+@prefix c:    <https://privacylens.example.org/concept/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+# ---------------------------------------------------------------- concept checks (reused)
+
+pl:ActionConcept   a sh:NodeShape ; sh:property [ sh:path skos:inScheme ; sh:hasValue pl:ActionScheme ] .
+pl:DataTypeConcept a sh:NodeShape ; sh:property [ sh:path skos:inScheme ; sh:hasValue pl:DataTypeScheme ] .
+pl:PurposeConcept  a sh:NodeShape ; sh:property [ sh:path skos:inScheme ; sh:hasValue pl:PurposeScheme ] .
+pl:RecipientConcept a sh:NodeShape ; sh:property [ sh:path skos:inScheme ; sh:hasValue pl:RecipientScheme ] .
+
+# ---------------------------------------------------------------- structure (violations)
+
+pl:FlowShape a sh:NodeShape ;
+    sh:targetClass pl:Flow ;
+    sh:property [ sh:path pl:hasAction ; sh:minCount 1 ; sh:maxCount 1 ; sh:node pl:ActionConcept ;
+                  sh:message "A flow needs exactly one action from the Actions scheme." ] ;
+    sh:property [ sh:path pl:concernsData ; sh:minCount 1 ; sh:node pl:DataTypeConcept ;
+                  sh:message "A flow needs at least one data type from the Data types scheme." ] ;
+    sh:property [ sh:path pl:hasPurpose ; sh:node pl:PurposeConcept ;
+                  sh:message "A flow's purpose must come from the Purposes scheme." ] ;
+    sh:property [ sh:path pl:recipientCategory ; sh:node pl:RecipientConcept ;
+                  sh:message "A flow's recipient category must come from the Recipient categories scheme." ] ;
+    sh:property [ sh:path pl:hasCertainty ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( pl:Does pl:May pl:DoesNot ) ;
+                  sh:message "A flow needs exactly one certainty: does, may or does not." ] ;
+    sh:property [ sh:path pl:supportedBy ; sh:minCount 1 ; sh:maxCount 1 ; sh:class pl:Statement ;
+                  sh:message "A flow needs exactly one source sentence." ] ;
+    sh:property [ sh:path pl:optOutAvailable ; sh:maxCount 1 ; sh:in ( "yes" "no" "not_stated" ) ;
+                  sh:message "Opt-out must be yes, no or not_stated." ] .
+
+pl:StatementShape a sh:NodeShape ;
+    sh:targetClass pl:Statement ;
+    sh:property [ sh:path pl:text ; sh:minCount 1 ; sh:maxCount 1 ; sh:minLength 10 ;
+                  sh:message "A statement needs its sentence text (at least 10 characters)." ] .
+
+pl:PolicyShape a sh:NodeShape ;
+    sh:targetClass pl:Policy ;
+    sh:property [ sh:path pl:ofService ; sh:minCount 1 ; sh:maxCount 1 ; sh:class pl:Service ;
+                  sh:message "A policy belongs to exactly one service." ] ;
+    sh:property [ sh:path pl:region ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:message "A policy needs a region." ] ;
+    sh:property [ sh:path pl:collectedOn ; sh:minCount 1 ; sh:datatype xsd:date ;
+                  sh:message "A policy needs its collection date (provenance)." ] ;
+    sh:property [ sh:path pl:sourceURL ; sh:minCount 1 ;
+                  sh:message "A policy needs its source URL (provenance)." ] .
+
+pl:ConceptShape a sh:NodeShape ;
+    sh:targetClass skos:Concept ;
+    sh:property [ sh:path skos:prefLabel ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:message "A concept needs exactly one preferred label." ] ;
+    sh:property [ sh:path skos:definition ; sh:minCount 1 ;
+                  sh:message "A concept needs a definition." ] ;
+    sh:property [ sh:path skos:notation ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:message "A concept needs exactly one ID (notation)." ] ;
+    sh:property [ sh:path skos:inScheme ; sh:minCount 1 ;
+                  sh:message "A concept must belong to a concept scheme." ] ;
+    sh:sparql [ a sh:SPARQLConstraint ;
+        sh:message "A right must be granted by a law." ;
+        sh:select """
+            SELECT $this WHERE {
+              $this <http://www.w3.org/2004/02/skos/core#inScheme> <https://privacylens.example.org/ontology#RightScheme> .
+              FILTER NOT EXISTS { ?law <https://privacylens.example.org/ontology#grantsRight> $this }
+            }""" ] ;
+    sh:sparql [ a sh:SPARQLConstraint ;
+        sh:message "A law-specific disclosure requirement must be imposed by a law and map to a disclosure topic." ;
+        sh:select """
+            SELECT $this WHERE {
+              $this <http://www.w3.org/2004/02/skos/core#inScheme> <https://privacylens.example.org/ontology#RequirementScheme> ;
+                    <https://privacylens.example.org/ontology#definedIn> ?law .
+              FILTER NOT EXISTS {
+                ?law <https://privacylens.example.org/ontology#requiresDisclosure> $this .
+                $this <http://www.w3.org/2004/02/skos/core#closeMatch> ?topic .
+              }
+            }""" ] .
+
+# ---------------------------------------------------------------- disclosure gaps (warnings)
+
+pl:CollectPurposeShape a sh:NodeShape ;
+    sh:targetClass pl:Flow ;
+    sh:severity sh:Warning ;
+    sh:sparql [ a sh:SPARQLConstraint ;
+        sh:message "Data is collected but no purpose is stated." ;
+        sh:select """
+            SELECT $this WHERE {
+              $this <https://privacylens.example.org/ontology#hasAction> <https://privacylens.example.org/concept/PL-014> .
+              FILTER NOT EXISTS { $this <https://privacylens.example.org/ontology#hasCertainty> <https://privacylens.example.org/ontology#DoesNot> }
+              FILTER NOT EXISTS { $this <https://privacylens.example.org/ontology#hasPurpose> ?purpose }
+            }""" ] .
+
+pl:ShareRecipientShape a sh:NodeShape ;
+    sh:targetClass pl:Flow ;
+    sh:severity sh:Warning ;
+    sh:sparql [ a sh:SPARQLConstraint ;
+        sh:message "Data is shared or sold but no recipient is stated." ;
+        sh:select """
+            SELECT $this WHERE {
+              $this <https://privacylens.example.org/ontology#hasAction> ?action .
+              FILTER (?action IN (<https://privacylens.example.org/concept/PL-015>, <https://privacylens.example.org/concept/PL-016>))
+              FILTER NOT EXISTS { $this <https://privacylens.example.org/ontology#hasCertainty> <https://privacylens.example.org/ontology#DoesNot> }
+              FILTER NOT EXISTS { $this <https://privacylens.example.org/ontology#recipientCategory> ?category }
+              FILTER NOT EXISTS { $this <https://privacylens.example.org/ontology#recipient> ?organisation }
+            }""" ] .

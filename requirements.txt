@@ -7,3 +7,5 @@ pyshacl
 pydantic
 anthropic
 openai
+pandas
+pyshacl
