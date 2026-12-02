@@ -78,9 +78,32 @@ LAWS = {
     "CCPA": ("California Consumer Privacy Act", "California", "California"),
     "DPDP": ("Digital Personal Data Protection Act, 2023", "India", "India"),
 }
+# rightConcerns: what each right is about. "PL-019" (Opt-out) marks rights that let a
+# person stop or refuse a use of their data; rights with no entry apply to personal
+# data in general.
 RIGHTS = {
-    "PL-020": ("CCPA", ["PL-106", "PL-107"]),  # opt out of Sale (CCPA) and Sharing (CCPA)
-    "PL-021": ("GDPR", ["PL-011"]),            # object, including to marketing
+    # CCPA
+    "PL-020": ("CCPA", ["PL-106", "PL-107", "PL-010", "PL-019"]),  # opt out of sale/sharing (sharing = cross-context ads)
+    "PL-121": ("CCPA", []),                    # know
+    "PL-122": ("CCPA", []),                    # delete
+    "PL-123": ("CCPA", []),                    # correct
+    "PL-124": ("CCPA", ["PL-105", "PL-019"]),  # limit use of sensitive PI
+    "PL-125": ("CCPA", []),                    # non-discrimination
+    # GDPR
+    "PL-021": ("GDPR", ["PL-011", "PL-019"]),  # object, including to marketing
+    "PL-114": ("GDPR", []),                    # access
+    "PL-115": ("GDPR", []),                    # rectification
+    "PL-116": ("GDPR", []),                    # erasure
+    "PL-117": ("GDPR", []),                    # restriction
+    "PL-118": ("GDPR", []),                    # portability
+    "PL-119": ("GDPR", ["PL-019"]),            # withdraw consent
+    "PL-120": ("GDPR", []),                    # automated decision-making
+    # DPDP
+    "PL-126": ("DPDP", []),                    # access information
+    "PL-127": ("DPDP", []),                    # correction and erasure
+    "PL-128": ("DPDP", []),                    # grievance redressal
+    "PL-129": ("DPDP", []),                    # nominate
+    "PL-130": ("DPDP", ["PL-019"]),            # withdraw consent
 }
 
 

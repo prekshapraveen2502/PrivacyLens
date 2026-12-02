@@ -216,23 +216,6 @@ c:PL-009 a owl:NamedIndividual,
     skos:prefLabel "Service provision"@en ;
     pl:mappingStatus "verified" .
 
-c:PL-010 a owl:NamedIndividual,
-        skos:Concept ;
-    dcterms:created "2026-10-21"^^xsd:date ;
-    dcterms:source "Uber US notice; Uber rider notice (marketing and advertising)"@en ;
-    skos:altLabel "ad personalization"@en,
-        "cross-context behavioral advertising"@en,
-        "personalized ads"@en,
-        "targeted advertising"@en ;
-    skos:broader c:PL-011 ;
-    skos:definition "The purpose of using data to select, show, or measure advertisements."@en ;
-    skos:exactMatch dpv:Advertising ;
-    skos:inScheme pl:PurposeScheme ;
-    skos:notation "PL-010" ;
-    skos:prefLabel "Advertising"@en ;
-    skos:scopeNote "Under CCPA, 'sharing' means disclosure for targeted advertising (see PL-015)."@en ;
-    pl:mappingStatus "verified" .
-
 c:PL-014 a owl:NamedIndividual,
         skos:Concept ;
     dcterms:created "2026-10-21"^^xsd:date ;
@@ -261,21 +244,6 @@ c:PL-018 a owl:NamedIndividual,
     skos:inScheme pl:RecipientScheme ;
     skos:notation "PL-018" ;
     skos:prefLabel "Advertising partner"@en ;
-    pl:mappingStatus "own concept" .
-
-c:PL-019 a owl:NamedIndividual,
-        skos:Concept ;
-    dcterms:created "2026-10-21"^^xsd:date ;
-    dcterms:source "Uber US notice ('Data Sharing' setting); Uber rider notice (privacy settings)"@en ;
-    skos:altLabel "disable"@en,
-        "opt out"@en,
-        "turn off"@en,
-        "unselect a setting"@en ;
-    skos:definition "A control that lets a person stop a specific use or sharing of their data while continuing to use the service."@en ;
-    skos:inScheme pl:ControlScheme ;
-    skos:notation "PL-019" ;
-    skos:prefLabel "Opt-out"@en ;
-    skos:scopeNote "Record what the opt-out applies to (for example, AI model training or advertising)."@en ;
     pl:mappingStatus "own concept" .
 
 c:PL-025 a owl:NamedIndividual,
@@ -475,6 +443,23 @@ c:PL-003 a owl:NamedIndividual,
     skos:scopeNote "Use only when the policy refers to exact or device-derived location; otherwise use PL-004."@en ;
     pl:mappingStatus "verified" .
 
+c:PL-010 a owl:NamedIndividual,
+        skos:Concept ;
+    dcterms:created "2026-10-21"^^xsd:date ;
+    dcterms:source "Uber US notice; Uber rider notice (marketing and advertising)"@en ;
+    skos:altLabel "ad personalization"@en,
+        "cross-context behavioral advertising"@en,
+        "personalized ads"@en,
+        "targeted advertising"@en ;
+    skos:broader c:PL-011 ;
+    skos:definition "The purpose of using data to select, show, or measure advertisements."@en ;
+    skos:exactMatch dpv:Advertising ;
+    skos:inScheme pl:PurposeScheme ;
+    skos:notation "PL-010" ;
+    skos:prefLabel "Advertising"@en ;
+    skos:scopeNote "Under CCPA, 'sharing' means disclosure for targeted advertising (see PL-015)."@en ;
+    pl:mappingStatus "verified" .
+
 c:PL-013 a owl:NamedIndividual,
         skos:Concept ;
     dcterms:created "2026-10-21"^^xsd:date ;
@@ -547,11 +532,14 @@ c:PL-020 a owl:NamedIndividual,
     skos:definition "A legal right under some US state laws, including the CCPA, to stop a business from selling or sharing one's personal information."@en ;
     skos:inScheme pl:RightScheme ;
     skos:notation "PL-020" ;
+    skos:note "Legal reference: Cal. Civ. Code 1798.120"@en ;
     skos:prefLabel "Right to opt out of sale or sharing"@en ;
     skos:scopeNote "A legal right, unlike PL-019, which is a control a service offers. Applies to Sale (CCPA) and Sharing (CCPA)."@en ;
     pl:definedIn pl:CCPA ;
     pl:mappingStatus "own concept (CCPA)" ;
-    pl:rightConcerns c:PL-106,
+    pl:rightConcerns c:PL-010,
+        c:PL-019,
+        c:PL-106,
         c:PL-107 .
 
 c:PL-021 a owl:NamedIndividual,
@@ -567,22 +555,8 @@ c:PL-021 a owl:NamedIndividual,
     skos:scopeNote "Applies in the EEA, UK and Switzerland; link to the GDPR in the ontology stage."@en ;
     pl:definedIn pl:GDPR ;
     pl:mappingStatus "check DPV EU-GDPR extension for identifier" ;
-    pl:rightConcerns c:PL-011 .
-
-c:PL-105 a owl:NamedIndividual,
-        skos:Concept ;
-    dcterms:created "2026-10-21"^^xsd:date ;
-    dcterms:source "Cal. Civ. Code § 1798.140"@en ;
-    skos:altLabel "SPI"@en ;
-    skos:closeMatch c:PL-024 ;
-    skos:definition "Under the CCPA, a defined set of personal information needing extra protection, including precise geolocation."@en ;
-    skos:inScheme pl:DataTypeScheme ;
-    skos:narrower c:PL-003 ;
-    skos:notation "PL-105" ;
-    skos:prefLabel "Sensitive personal information (CCPA)"@en ;
-    skos:scopeNote "closeMatch PL-104 (GDPR); see the note there on how the lists differ. Links to Precise location (PL-003)."@en ;
-    pl:definedIn pl:CCPA ;
-    pl:mappingStatus "check against statute text" .
+    pl:rightConcerns c:PL-011,
+        c:PL-019 .
 
 c:PL-106 a owl:NamedIndividual,
         skos:Concept ;
@@ -614,14 +588,242 @@ c:PL-107 a owl:NamedIndividual,
     pl:definedIn pl:CCPA ;
     pl:mappingStatus "check against statute text" .
 
+c:PL-114 a owl:NamedIndividual,
+        skos:Concept ;
+    dcterms:created "2026-11-30"^^xsd:date ;
+    dcterms:source "GDPR Article 15"@en ;
+    skos:altLabel "right to a copy of my data"@en,
+        "subject access request"@en ;
+    skos:definition "A right under GDPR to confirm whether one's personal data is processed and to get a copy of it."@en ;
+    skos:inScheme pl:RightScheme ;
+    skos:notation "PL-114" ;
+    skos:note "Legal reference: GDPR Article 15"@en ;
+    skos:prefLabel "Right of access (GDPR)"@en ;
+    pl:definedIn pl:GDPR ;
+    pl:mappingStatus "own concept (GDPR)" .
+
+c:PL-115 a owl:NamedIndividual,
+        skos:Concept ;
+    dcterms:created "2026-11-30"^^xsd:date ;
+    dcterms:source "GDPR Article 16"@en ;
+    skos:altLabel "right to correct"@en ;
+    skos:definition "A right under GDPR to have inaccurate personal data corrected and incomplete data completed."@en ;
+    skos:inScheme pl:RightScheme ;
+    skos:notation "PL-115" ;
+    skos:note "Legal reference: GDPR Article 16"@en ;
+    skos:prefLabel "Right to rectification (GDPR)"@en ;
+    pl:definedIn pl:GDPR ;
+    pl:mappingStatus "own concept (GDPR)" .
+
+c:PL-116 a owl:NamedIndividual,
+        skos:Concept ;
+    dcterms:created "2026-11-30"^^xsd:date ;
+    dcterms:source "GDPR Article 17"@en ;
+    skos:altLabel "right to be forgotten"@en,
+        "right to deletion"@en ;
+    skos:definition "A right under GDPR to have one's personal data erased in certain cases."@en ;
+    skos:inScheme pl:RightScheme ;
+    skos:notation "PL-116" ;
+    skos:note "Legal reference: GDPR Article 17"@en ;
+    skos:prefLabel "Right to erasure (GDPR)"@en ;
+    pl:definedIn pl:GDPR ;
+    pl:mappingStatus "own concept (GDPR)" .
+
+c:PL-117 a owl:NamedIndividual,
+        skos:Concept ;
+    dcterms:created "2026-11-30"^^xsd:date ;
+    dcterms:source "GDPR Article 18"@en ;
+    skos:altLabel "right to restrict processing"@en ;
+    skos:definition "A right under GDPR to limit how one's personal data is processed in certain cases."@en ;
+    skos:inScheme pl:RightScheme ;
+    skos:notation "PL-117" ;
+    skos:note "Legal reference: GDPR Article 18"@en ;
+    skos:prefLabel "Right to restriction of processing (GDPR)"@en ;
+    pl:definedIn pl:GDPR ;
+    pl:mappingStatus "own concept (GDPR)" .
+
+c:PL-118 a owl:NamedIndividual,
+        skos:Concept ;
+    dcterms:created "2026-11-30"^^xsd:date ;
+    dcterms:source "GDPR Article 20"@en ;
+    skos:altLabel "data portability"@en ;
+    skos:definition "A right under GDPR to receive one's personal data in a structured, machine-readable format and pass it to another controller."@en ;
+    skos:inScheme pl:RightScheme ;
+    skos:notation "PL-118" ;
+    skos:note "Legal reference: GDPR Article 20"@en ;
+    skos:prefLabel "Right to data portability (GDPR)"@en ;
+    pl:definedIn pl:GDPR ;
+    pl:mappingStatus "own concept (GDPR)" .
+
+c:PL-119 a owl:NamedIndividual,
+        skos:Concept ;
+    dcterms:created "2026-11-30"^^xsd:date ;
+    dcterms:source "GDPR Article 7(3)"@en ;
+    skos:altLabel "withdraw consent"@en ;
+    skos:definition "A right under GDPR to withdraw consent at any time, as easily as it was given."@en ;
+    skos:inScheme pl:RightScheme ;
+    skos:notation "PL-119" ;
+    skos:note "Legal reference: GDPR Article 7(3)"@en ;
+    skos:prefLabel "Right to withdraw consent (GDPR)"@en ;
+    skos:scopeNote "Applies only where processing is based on consent."@en ;
+    pl:definedIn pl:GDPR ;
+    pl:mappingStatus "own concept (GDPR)" ;
+    pl:rightConcerns c:PL-019 .
+
+c:PL-120 a owl:NamedIndividual,
+        skos:Concept ;
+    dcterms:created "2026-11-30"^^xsd:date ;
+    dcterms:source "GDPR Article 22"@en ;
+    skos:altLabel "automated decision-making"@en,
+        "profiling"@en ;
+    skos:definition "A right under GDPR not to be subject to a decision based solely on automated processing that has legal or similarly significant effects."@en ;
+    skos:inScheme pl:RightScheme ;
+    skos:notation "PL-120" ;
+    skos:note "Legal reference: GDPR Article 22"@en ;
+    skos:prefLabel "Right not to be subject to automated decision-making (GDPR)"@en ;
+    pl:definedIn pl:GDPR ;
+    pl:mappingStatus "own concept (GDPR)" .
+
+c:PL-121 a owl:NamedIndividual,
+        skos:Concept ;
+    dcterms:created "2026-11-30"^^xsd:date ;
+    dcterms:source "Cal. Civ. Code 1798.100, 1798.110, 1798.115"@en ;
+    skos:altLabel "right to access"@en,
+        "right to know what is collected"@en ;
+    skos:definition "A right under the CCPA to know what personal information a business collects, uses, shares or sells, and to access it."@en ;
+    skos:inScheme pl:RightScheme ;
+    skos:notation "PL-121" ;
+    skos:note "Legal reference: Cal. Civ. Code 1798.100, 1798.110, 1798.115"@en ;
+    skos:prefLabel "Right to know (CCPA)"@en ;
+    pl:definedIn pl:CCPA ;
+    pl:mappingStatus "own concept (CCPA)" .
+
+c:PL-122 a owl:NamedIndividual,
+        skos:Concept ;
+    dcterms:created "2026-11-30"^^xsd:date ;
+    dcterms:source "Cal. Civ. Code 1798.105"@en ;
+    skos:altLabel "right to deletion"@en ;
+    skos:definition "A right under the CCPA to ask a business to delete personal information collected from the consumer."@en ;
+    skos:inScheme pl:RightScheme ;
+    skos:notation "PL-122" ;
+    skos:note "Legal reference: Cal. Civ. Code 1798.105"@en ;
+    skos:prefLabel "Right to delete (CCPA)"@en ;
+    pl:definedIn pl:CCPA ;
+    pl:mappingStatus "own concept (CCPA)" .
+
+c:PL-123 a owl:NamedIndividual,
+        skos:Concept ;
+    dcterms:created "2026-11-30"^^xsd:date ;
+    dcterms:source "Cal. Civ. Code 1798.106"@en ;
+    skos:altLabel "right to correction"@en ;
+    skos:definition "A right under the CCPA to ask a business to correct inaccurate personal information."@en ;
+    skos:inScheme pl:RightScheme ;
+    skos:notation "PL-123" ;
+    skos:note "Legal reference: Cal. Civ. Code 1798.106"@en ;
+    skos:prefLabel "Right to correct (CCPA)"@en ;
+    pl:definedIn pl:CCPA ;
+    pl:mappingStatus "own concept (CCPA)" .
+
+c:PL-124 a owl:NamedIndividual,
+        skos:Concept ;
+    dcterms:created "2026-11-30"^^xsd:date ;
+    dcterms:source "Cal. Civ. Code 1798.121"@en ;
+    skos:altLabel "Limit the Use of My Sensitive Personal Information"@en ;
+    skos:definition "A right under the CCPA to limit a business's use and disclosure of sensitive personal information."@en ;
+    skos:inScheme pl:RightScheme ;
+    skos:notation "PL-124" ;
+    skos:note "Legal reference: Cal. Civ. Code 1798.121"@en ;
+    skos:prefLabel "Right to limit use of sensitive personal information (CCPA)"@en ;
+    skos:scopeNote "Concerns Sensitive personal information (CCPA)."@en ;
+    pl:definedIn pl:CCPA ;
+    pl:mappingStatus "own concept (CCPA)" ;
+    pl:rightConcerns c:PL-019,
+        c:PL-105 .
+
+c:PL-125 a owl:NamedIndividual,
+        skos:Concept ;
+    dcterms:created "2026-11-30"^^xsd:date ;
+    dcterms:source "Cal. Civ. Code 1798.125"@en ;
+    skos:altLabel "no retaliation"@en ;
+    skos:definition "A right under the CCPA not to be discriminated against for exercising CCPA rights."@en ;
+    skos:inScheme pl:RightScheme ;
+    skos:notation "PL-125" ;
+    skos:note "Legal reference: Cal. Civ. Code 1798.125"@en ;
+    skos:prefLabel "Right to non-discrimination (CCPA)"@en ;
+    pl:definedIn pl:CCPA ;
+    pl:mappingStatus "own concept (CCPA)" .
+
+c:PL-126 a owl:NamedIndividual,
+        skos:Concept ;
+    dcterms:created "2026-11-30"^^xsd:date ;
+    dcterms:source "DPDP Act 2023, Section 11"@en ;
+    skos:altLabel "right to access"@en ;
+    skos:definition "A right under India's DPDP Act to get a summary of one's personal data being processed and of the processing."@en ;
+    skos:inScheme pl:RightScheme ;
+    skos:notation "PL-126" ;
+    skos:note "Legal reference: DPDP Act 2023, Section 11"@en ;
+    skos:prefLabel "Right to access information about personal data (DPDP)"@en ;
+    pl:definedIn pl:DPDP ;
+    pl:mappingStatus "own concept (DPDP)" .
+
+c:PL-127 a owl:NamedIndividual,
+        skos:Concept ;
+    dcterms:created "2026-11-30"^^xsd:date ;
+    dcterms:source "DPDP Act 2023, Section 12"@en ;
+    skos:altLabel "right to correct"@en,
+        "right to erase"@en ;
+    skos:definition "A right under India's DPDP Act to have one's personal data corrected, completed, updated or erased."@en ;
+    skos:inScheme pl:RightScheme ;
+    skos:notation "PL-127" ;
+    skos:note "Legal reference: DPDP Act 2023, Section 12"@en ;
+    skos:prefLabel "Right to correction and erasure (DPDP)"@en ;
+    pl:definedIn pl:DPDP ;
+    pl:mappingStatus "own concept (DPDP)" .
+
+c:PL-128 a owl:NamedIndividual,
+        skos:Concept ;
+    dcterms:created "2026-11-30"^^xsd:date ;
+    dcterms:source "DPDP Act 2023, Section 13"@en ;
+    skos:altLabel "grievance redressal"@en ;
+    skos:definition "A right under India's DPDP Act to have a readily available means of grievance redressal from the Data Fiduciary."@en ;
+    skos:inScheme pl:RightScheme ;
+    skos:notation "PL-128" ;
+    skos:note "Legal reference: DPDP Act 2023, Section 13"@en ;
+    skos:prefLabel "Right of grievance redressal (DPDP)"@en ;
+    pl:definedIn pl:DPDP ;
+    pl:mappingStatus "own concept (DPDP)" .
+
+c:PL-129 a owl:NamedIndividual,
+        skos:Concept ;
+    dcterms:created "2026-11-30"^^xsd:date ;
+    dcterms:source "DPDP Act 2023, Section 14"@en ;
+    skos:altLabel "nomination"@en ;
+    skos:definition "A right under India's DPDP Act to nominate another person to exercise one's rights in case of death or incapacity."@en ;
+    skos:inScheme pl:RightScheme ;
+    skos:notation "PL-129" ;
+    skos:note "Legal reference: DPDP Act 2023, Section 14"@en ;
+    skos:prefLabel "Right to nominate (DPDP)"@en ;
+    pl:definedIn pl:DPDP ;
+    pl:mappingStatus "own concept (DPDP)" .
+
+c:PL-130 a owl:NamedIndividual,
+        skos:Concept ;
+    dcterms:created "2026-11-30"^^xsd:date ;
+    dcterms:source "DPDP Act 2023, Section 6(4)"@en ;
+    skos:altLabel "withdraw consent"@en ;
+    skos:definition "A right under India's DPDP Act to withdraw consent at any time, as easily as it was given."@en ;
+    skos:inScheme pl:RightScheme ;
+    skos:notation "PL-130" ;
+    skos:note "Legal reference: DPDP Act 2023, Section 6(4)"@en ;
+    skos:prefLabel "Right to withdraw consent (DPDP)"@en ;
+    skos:scopeNote "Applies where processing is based on consent."@en ;
+    pl:definedIn pl:DPDP ;
+    pl:mappingStatus "own concept (DPDP)" ;
+    pl:rightConcerns c:PL-019 .
+
 pl:RecipientScheme a skos:ConceptScheme ;
     skos:hasTopConcept c:PL-017 ;
     skos:prefLabel "Recipient categories"@en .
-
-pl:RightScheme a skos:ConceptScheme ;
-    skos:hasTopConcept c:PL-020,
-        c:PL-021 ;
-    skos:prefLabel "Rights"@en .
 
 pl:Statement a owl:Class ;
     rdfs:label "Statement"@en ;
@@ -706,10 +908,20 @@ c:PL-024 a owl:NamedIndividual,
     skos:scopeNote "Laws disagree on what counts; compare PL-104 and PL-105."@en ;
     pl:mappingStatus "verified" .
 
-pl:DPDP a owl:NamedIndividual,
-        pl:Law ;
-    rdfs:label "Digital Personal Data Protection Act, 2023"@en ;
-    pl:appliesIn pl:India .
+c:PL-105 a owl:NamedIndividual,
+        skos:Concept ;
+    dcterms:created "2026-10-21"^^xsd:date ;
+    dcterms:source "Cal. Civ. Code § 1798.140"@en ;
+    skos:altLabel "SPI"@en ;
+    skos:closeMatch c:PL-024 ;
+    skos:definition "Under the CCPA, a defined set of personal information needing extra protection, including precise geolocation."@en ;
+    skos:inScheme pl:DataTypeScheme ;
+    skos:narrower c:PL-003 ;
+    skos:notation "PL-105" ;
+    skos:prefLabel "Sensitive personal information (CCPA)"@en ;
+    skos:scopeNote "closeMatch PL-104 (GDPR); see the note there on how the lists differ. Links to Precise location (PL-003)."@en ;
+    pl:definedIn pl:CCPA ;
+    pl:mappingStatus "check against statute text" .
 
 c:PL-022 a owl:NamedIndividual,
         skos:Concept ;
@@ -747,12 +959,6 @@ pl:Certainty a owl:Class ;
     rdfs:label "Certainty"@en ;
     rdfs:comment "How firmly a policy states a practice: does, may, or does not."@en .
 
-pl:GDPR a owl:NamedIndividual,
-        pl:Law ;
-    rdfs:label "General Data Protection Regulation"@en ;
-    pl:appliesIn pl:EEA ;
-    pl:grantsRight c:PL-021 .
-
 pl:Jurisdiction a owl:Class ;
     rdfs:label "Jurisdiction"@en ;
     rdfs:comment "A place where a law applies."@en .
@@ -762,6 +968,21 @@ pl:PurposeScheme a skos:ConceptScheme ;
         c:PL-011,
         c:PL-013 ;
     skos:prefLabel "Purposes"@en .
+
+c:PL-019 a owl:NamedIndividual,
+        skos:Concept ;
+    dcterms:created "2026-10-21"^^xsd:date ;
+    dcterms:source "Uber US notice ('Data Sharing' setting); Uber rider notice (privacy settings)"@en ;
+    skos:altLabel "disable"@en,
+        "opt out"@en,
+        "turn off"@en,
+        "unselect a setting"@en ;
+    skos:definition "A control that lets a person stop a specific use or sharing of their data while continuing to use the service."@en ;
+    skos:inScheme pl:ControlScheme ;
+    skos:notation "PL-019" ;
+    skos:prefLabel "Opt-out"@en ;
+    skos:scopeNote "Record what the opt-out applies to (for example, AI model training or advertising)."@en ;
+    pl:mappingStatus "own concept" .
 
 pl:ActionScheme a skos:ConceptScheme ;
     skos:hasTopConcept c:PL-014,
@@ -776,15 +997,19 @@ pl:Law a owl:Class ;
     rdfs:label "Law"@en ;
     rdfs:comment "A privacy law."@en .
 
-pl:CCPA a owl:NamedIndividual,
-        pl:Law ;
-    rdfs:label "California Consumer Privacy Act"@en ;
-    pl:appliesIn pl:California ;
-    pl:grantsRight c:PL-020 .
-
 pl:Policy a owl:Class ;
     rdfs:label "Policy"@en ;
     rdfs:comment "One privacy document (policy, notice or terms) for one region, as collected."@en .
+
+pl:DPDP a owl:NamedIndividual,
+        pl:Law ;
+    rdfs:label "Digital Personal Data Protection Act, 2023"@en ;
+    pl:appliesIn pl:India ;
+    pl:grantsRight c:PL-126,
+        c:PL-127,
+        c:PL-128,
+        c:PL-129,
+        c:PL-130 .
 
 pl:RoleScheme a skos:ConceptScheme ;
     skos:hasTopConcept c:PL-022,
@@ -819,9 +1044,33 @@ c:PL-001 a owl:NamedIndividual,
     skos:scopeNote "Includes data a policy calls non-personal or anonymous if this vocabulary classifies it as personal (see CQ14)."@en ;
     pl:mappingStatus "verified" .
 
+pl:CCPA a owl:NamedIndividual,
+        pl:Law ;
+    rdfs:label "California Consumer Privacy Act"@en ;
+    pl:appliesIn pl:California ;
+    pl:grantsRight c:PL-020,
+        c:PL-121,
+        c:PL-122,
+        c:PL-123,
+        c:PL-124,
+        c:PL-125 .
+
 pl:Flow a owl:Class ;
     rdfs:label "Flow"@en ;
     rdfs:comment "One statement in a policy about collecting, sharing, selling or using a type of data."@en .
+
+pl:GDPR a owl:NamedIndividual,
+        pl:Law ;
+    rdfs:label "General Data Protection Regulation"@en ;
+    pl:appliesIn pl:EEA ;
+    pl:grantsRight c:PL-021,
+        c:PL-114,
+        c:PL-115,
+        c:PL-116,
+        c:PL-117,
+        c:PL-118,
+        c:PL-119,
+        c:PL-120 .
 
 pl:DataTypeScheme a skos:ConceptScheme ;
     skos:hasTopConcept c:PL-001,
@@ -831,4 +1080,26 @@ pl:DataTypeScheme a skos:ConceptScheme ;
         c:PL-104,
         c:PL-105 ;
     skos:prefLabel "Data types"@en .
+
+pl:RightScheme a skos:ConceptScheme ;
+    skos:hasTopConcept c:PL-020,
+        c:PL-021,
+        c:PL-114,
+        c:PL-115,
+        c:PL-116,
+        c:PL-117,
+        c:PL-118,
+        c:PL-119,
+        c:PL-120,
+        c:PL-121,
+        c:PL-122,
+        c:PL-123,
+        c:PL-124,
+        c:PL-125,
+        c:PL-126,
+        c:PL-127,
+        c:PL-128,
+        c:PL-129,
+        c:PL-130 ;
+    skos:prefLabel "Rights"@en .
 
