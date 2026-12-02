@@ -304,7 +304,8 @@ def cq15(db, args):
     q = f"""
     MATCH (s:Service {{id: $service}})-[:PUBLISHES]->(p:Policy)-[:HAS_FLOW]->(:Flow)-[:SUPPORTED_BY]->(st:Statement)
     WHERE toLower(st.text) CONTAINS toLower($text)
-    RETURN DISTINCT {DOC} AS document, p.region AS region, st.text AS sentence
+    RETURN DISTINCT {DOC} AS document, p.region AS region, p.collectedOn AS collected_on,
+           st.text AS sentence
     ORDER BY document
     """
     explain("Cypher (Neo4j)", q, args.explain)
@@ -312,7 +313,7 @@ def cq15(db, args):
     rows = [r.data() for r in db.execute_query(q, service=args.service, text=args.text)[0]]
     dates = collection_dates()
     for r in rows:
-        r["collected_on"] = dates.get(Path(str(r["document"])).name, "not in manifest")
+        r["collected_on"] = r.get("collected_on") or dates.get(Path(str(r["document"])).name, "not recorded")
     show(rows, ["document", "region", "collected_on"])
     for r in rows:
         print(f"    - \"{r['sentence'][:220]}\"")
@@ -457,6 +458,47 @@ def cq14(db, args):
     print("  non-personal if it truly can't identify someone. PoliGraph reports the same pattern.")
 
 
+# ---------------------------------------------------------------- CQ8 (SHACL)
+
+def cq8(db, args):
+    """Which data types collected in a policy have no stated purpose? Answered by SHACL:
+    ontology/shapes.ttl, CollectPurposeShape, run over the RDF export of the flows."""
+    import sys
+    sys.path.insert(0, str(ROOT / "pipeline"))
+    from validate_shacl import describe, validate
+
+    explain("SHACL (ontology/shapes.ttl), CollectPurposeShape", """
+    SELECT $this WHERE {
+      $this pl:hasAction c:PL-014 .                          # Collect
+      FILTER NOT EXISTS { $this pl:hasCertainty pl:DoesNot }
+      FILTER NOT EXISTS { $this pl:hasPurpose ?purpose }
+    }""", args.explain)
+    _, results, data = validate()
+    gaps = [{**r, **describe(data, r["focus"])} for r in results
+            if r["message"].startswith("Data is collected but no purpose")]
+
+    per_service = {}
+    for g in gaps:
+        per_service[g["service"]] = per_service.get(g["service"], 0) + 1
+    show([{"service": k, "flows_without_purpose": v} for k, v in sorted(per_service.items())],
+         ["service", "flows_without_purpose"])
+
+    key = args.service.lower()
+    mine = [g for g in gaps if key in g["service"].lower() or key in g["policy"].lower()]
+    by_type = {}
+    for g in mine:
+        t = by_type.setdefault((g["policy"], g["data_types"]), {"policy": g["policy"],
+                               "data_type": g["data_types"], "flows": 0, "sentence": g["sentence"]})
+        t["flows"] += 1
+    print(f"\n  {args.service}: data collected with no stated purpose")
+    show(sorted(by_type.values(), key=lambda t: -t["flows"]), ["policy", "data_type", "flows"])
+    for t in list(by_type.values())[:5]:
+        if t["sentence"]:
+            print(f"    - \"{t['sentence'][:200]}\"")
+    print("\n  The same check runs on any policy put through the pipeline, so a draft policy")
+    print("  can be checked before publishing.")
+
+
 CQS = {
     "CQ1": ("Which services say they use data to train AI models, and can users opt out?", "Neo4j", cq1),
     "CQ2": ("Can I refuse AI training on my content for service X, and does it differ between the EU and California?",
@@ -468,6 +510,7 @@ CQS = {
             "GraphDB + Neo4j", cq5),
     "CQ6": ("How do two services (or one service's regional policies) differ in data, recipients and AI training?",
             "Neo4j", cq6),
+    "CQ8": ("Which data types collected in a policy have no stated purpose?", "SHACL (RDF export)", cq8),
     "CQ10": ("If we use vendor X, who does it share or sell data with, which data, for what purposes?",
              "Neo4j", cq10),
     "CQ11": ("Does vendor X allow AI training on customer data, and can it be turned off?", "Neo4j", cq11),
