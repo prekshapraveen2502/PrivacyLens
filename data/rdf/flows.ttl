@@ -1471,6 +1471,11 @@
     pl:concernsData c:PL-006 ;
     pl:hasAction c:PL-014 ;
     pl:hasCertainty pl:Does ;
+    pl:inferredPurpose c:PL-009,
+        c:PL-010,
+        c:PL-011,
+        c:PL-012,
+        c:PL-013 ;
     pl:optOutAvailable "not_stated" ;
     pl:supportedBy <https://privacylens.example.org/data/statement/1640044446ddad32> .
 
@@ -1627,6 +1632,10 @@
     pl:concernsData c:PL-002 ;
     pl:hasAction c:PL-014 ;
     pl:hasCertainty pl:Does ;
+    pl:inferredPurpose c:PL-009,
+        c:PL-010,
+        c:PL-011,
+        c:PL-013 ;
     pl:optOutAvailable "not_stated" ;
     pl:supportedBy <https://privacylens.example.org/data/statement/b3185b58fd191da0> .
 
@@ -1642,6 +1651,11 @@
     pl:concernsData c:PL-001 ;
     pl:hasAction c:PL-014 ;
     pl:hasCertainty pl:May ;
+    pl:inferredPurpose c:PL-009,
+        c:PL-010,
+        c:PL-011,
+        c:PL-012,
+        c:PL-013 ;
     pl:optOutAvailable "not_stated" ;
     pl:recipientCategory c:PL-017 ;
     pl:supportedBy <https://privacylens.example.org/data/statement/30575dc0ba6beb9f> .
@@ -1666,6 +1680,11 @@
     pl:concernsData c:PL-005 ;
     pl:hasAction c:PL-014 ;
     pl:hasCertainty pl:Does ;
+    pl:inferredPurpose c:PL-009,
+        c:PL-010,
+        c:PL-011,
+        c:PL-012,
+        c:PL-013 ;
     pl:optOutAvailable "not_stated" ;
     pl:supportedBy <https://privacylens.example.org/data/statement/65ae2751ca04fa3f> .
 
@@ -1697,6 +1716,11 @@
     pl:concernsData c:PL-007 ;
     pl:hasAction c:PL-014 ;
     pl:hasCertainty pl:Does ;
+    pl:inferredPurpose c:PL-009,
+        c:PL-010,
+        c:PL-011,
+        c:PL-012,
+        c:PL-013 ;
     pl:optOutAvailable "not_stated" ;
     pl:supportedBy <https://privacylens.example.org/data/statement/528659184d09ef7c> .
 
@@ -1721,6 +1745,10 @@
     pl:concernsData c:PL-001 ;
     pl:hasAction c:PL-014 ;
     pl:hasCertainty pl:Does ;
+    pl:inferredPurpose c:PL-009,
+        c:PL-010,
+        c:PL-011,
+        c:PL-013 ;
     pl:optOutAvailable "not_stated" ;
     pl:supportedBy <https://privacylens.example.org/data/statement/58d96e2eed1c431a> .
 
@@ -1786,6 +1814,10 @@
     pl:concernsData c:PL-001 ;
     pl:hasAction c:PL-014 ;
     pl:hasCertainty pl:Does ;
+    pl:inferredPurpose c:PL-009,
+        c:PL-010,
+        c:PL-011,
+        c:PL-013 ;
     pl:optOutAvailable "not_stated" ;
     pl:supportedBy <https://privacylens.example.org/data/statement/e35cd70027a9a8f7> .
 
@@ -1802,6 +1834,10 @@
     pl:concernsData c:PL-001 ;
     pl:hasAction c:PL-014 ;
     pl:hasCertainty pl:Does ;
+    pl:inferredPurpose c:PL-009,
+        c:PL-010,
+        c:PL-011,
+        c:PL-013 ;
     pl:optOutAvailable "not_stated" ;
     pl:supportedBy <https://privacylens.example.org/data/statement/dd45b7087ee4101e> .
 
@@ -1817,6 +1853,10 @@
     pl:concernsData c:PL-001 ;
     pl:hasAction c:PL-014 ;
     pl:hasCertainty pl:Does ;
+    pl:inferredPurpose c:PL-009,
+        c:PL-010,
+        c:PL-011,
+        c:PL-013 ;
     pl:optOutAvailable "not_stated" ;
     pl:supportedBy <https://privacylens.example.org/data/statement/ff9d6f6d423749fb> .
 
@@ -2002,6 +2042,11 @@
     pl:concernsData c:PL-001 ;
     pl:hasAction c:PL-014 ;
     pl:hasCertainty pl:Does ;
+    pl:inferredPurpose c:PL-009,
+        c:PL-010,
+        c:PL-011,
+        c:PL-012,
+        c:PL-013 ;
     pl:optOutAvailable "not_stated" ;
     pl:recipientCategory c:PL-018 ;
     pl:supportedBy <https://privacylens.example.org/data/statement/5bd4134fc15a0cb2> .
@@ -2076,6 +2121,10 @@
     pl:concernsData c:PL-005 ;
     pl:hasAction c:PL-014 ;
     pl:hasCertainty pl:May ;
+    pl:inferredPurpose c:PL-009,
+        c:PL-010,
+        c:PL-011,
+        c:PL-013 ;
     pl:optOutAvailable "not_stated" ;
     pl:supportedBy <https://privacylens.example.org/data/statement/0732ba0628e346ba> .
 
@@ -2210,6 +2259,11 @@
     pl:concernsData c:PL-008 ;
     pl:hasAction c:PL-014 ;
     pl:hasCertainty pl:Does ;
+    pl:inferredPurpose c:PL-009,
+        c:PL-010,
+        c:PL-011,
+        c:PL-012,
+        c:PL-013 ;
     pl:optOutAvailable "not_stated" ;
     pl:supportedBy <https://privacylens.example.org/data/statement/247b985752ed7d26> .
 
@@ -2233,6 +2287,10 @@
     pl:concernsData c:PL-001 ;
     pl:hasAction c:PL-014 ;
     pl:hasCertainty pl:Does ;
+    pl:inferredPurpose c:PL-009,
+        c:PL-010,
+        c:PL-011,
+        c:PL-013 ;
     pl:optOutAvailable "not_stated" ;
     pl:supportedBy <https://privacylens.example.org/data/statement/f2a30e3be9d28186> .
 
@@ -2275,6 +2333,10 @@
     pl:concernsData c:PL-001 ;
     pl:hasAction c:PL-014 ;
     pl:hasCertainty pl:May ;
+    pl:inferredPurpose c:PL-009,
+        c:PL-010,
+        c:PL-011,
+        c:PL-013 ;
     pl:optOutAvailable "not_stated" ;
     pl:supportedBy <https://privacylens.example.org/data/statement/0732ba0628e346ba> .
 
@@ -2445,6 +2507,10 @@
     pl:concernsData c:PL-001 ;
     pl:hasAction c:PL-014 ;
     pl:hasCertainty pl:Does ;
+    pl:inferredPurpose c:PL-009,
+        c:PL-010,
+        c:PL-011,
+        c:PL-013 ;
     pl:optOutAvailable "not_stated" ;
     pl:supportedBy <https://privacylens.example.org/data/statement/1168ad9a8e536ce8> .
 
@@ -2648,6 +2714,11 @@
     pl:concernsData c:PL-008 ;
     pl:hasAction c:PL-014 ;
     pl:hasCertainty pl:Does ;
+    pl:inferredPurpose c:PL-009,
+        c:PL-010,
+        c:PL-011,
+        c:PL-012,
+        c:PL-013 ;
     pl:optOutAvailable "not_stated" ;
     pl:supportedBy <https://privacylens.example.org/data/statement/a08c7c587de97cd2> .
 
@@ -2672,6 +2743,10 @@
     pl:concernsData c:PL-001 ;
     pl:hasAction c:PL-014 ;
     pl:hasCertainty pl:Does ;
+    pl:inferredPurpose c:PL-009,
+        c:PL-010,
+        c:PL-011,
+        c:PL-013 ;
     pl:optOutAvailable "not_stated" ;
     pl:supportedBy <https://privacylens.example.org/data/statement/fabbccbc15a48f93> .
 
@@ -2754,6 +2829,10 @@
     pl:concernsData c:PL-001 ;
     pl:hasAction c:PL-014 ;
     pl:hasCertainty pl:Does ;
+    pl:inferredPurpose c:PL-009,
+        c:PL-010,
+        c:PL-011,
+        c:PL-013 ;
     pl:optOutAvailable "not_stated" ;
     pl:supportedBy <https://privacylens.example.org/data/statement/2dedfe48acfa391e> .
 
@@ -2770,6 +2849,10 @@
     pl:concernsData c:PL-024 ;
     pl:hasAction c:PL-014 ;
     pl:hasCertainty pl:May ;
+    pl:inferredPurpose c:PL-009,
+        c:PL-010,
+        c:PL-011,
+        c:PL-013 ;
     pl:optOutAvailable "not_stated" ;
     pl:supportedBy <https://privacylens.example.org/data/statement/dd9e793faecc9d08> .
 
@@ -2844,6 +2927,11 @@
     pl:concernsData c:PL-001 ;
     pl:hasAction c:PL-014 ;
     pl:hasCertainty pl:Does ;
+    pl:inferredPurpose c:PL-009,
+        c:PL-010,
+        c:PL-011,
+        c:PL-012,
+        c:PL-013 ;
     pl:optOutAvailable "not_stated" ;
     pl:recipientCategory c:PL-017 ;
     pl:supportedBy <https://privacylens.example.org/data/statement/25081919f5b8ae7e> .
@@ -2852,6 +2940,10 @@
     pl:concernsData c:PL-001 ;
     pl:hasAction c:PL-014 ;
     pl:hasCertainty pl:Does ;
+    pl:inferredPurpose c:PL-009,
+        c:PL-010,
+        c:PL-011,
+        c:PL-013 ;
     pl:optOutAvailable "not_stated" ;
     pl:supportedBy <https://privacylens.example.org/data/statement/57e1834f635aed72> .
 
@@ -2953,6 +3045,10 @@
     pl:concernsData c:PL-008 ;
     pl:hasAction c:PL-014 ;
     pl:hasCertainty pl:May ;
+    pl:inferredPurpose c:PL-009,
+        c:PL-010,
+        c:PL-011,
+        c:PL-013 ;
     pl:optOutAvailable "not_stated" ;
     pl:supportedBy <https://privacylens.example.org/data/statement/dd9e793faecc9d08> .
 
@@ -3043,6 +3139,11 @@
     pl:concernsData c:PL-004 ;
     pl:hasAction c:PL-014 ;
     pl:hasCertainty pl:Does ;
+    pl:inferredPurpose c:PL-009,
+        c:PL-010,
+        c:PL-011,
+        c:PL-012,
+        c:PL-013 ;
     pl:optOutAvailable "not_stated" ;
     pl:supportedBy <https://privacylens.example.org/data/statement/eef95ba4f9ba9d42> .
 
@@ -3180,6 +3281,10 @@
     pl:concernsData c:PL-005 ;
     pl:hasAction c:PL-014 ;
     pl:hasCertainty pl:Does ;
+    pl:inferredPurpose c:PL-009,
+        c:PL-010,
+        c:PL-011,
+        c:PL-013 ;
     pl:optOutAvailable "not_stated" ;
     pl:supportedBy <https://privacylens.example.org/data/statement/2fa2cba722c6dd4c> .
 
@@ -3211,6 +3316,10 @@
     pl:concernsData c:PL-001 ;
     pl:hasAction c:PL-014 ;
     pl:hasCertainty pl:Does ;
+    pl:inferredPurpose c:PL-009,
+        c:PL-010,
+        c:PL-011,
+        c:PL-013 ;
     pl:optOutAvailable "not_stated" ;
     pl:supportedBy <https://privacylens.example.org/data/statement/23892848a5e17db1> .
 
@@ -3294,6 +3403,10 @@
     pl:concernsData c:PL-001 ;
     pl:hasAction c:PL-014 ;
     pl:hasCertainty pl:Does ;
+    pl:inferredPurpose c:PL-009,
+        c:PL-010,
+        c:PL-011,
+        c:PL-013 ;
     pl:optOutAvailable "not_stated" ;
     pl:supportedBy <https://privacylens.example.org/data/statement/03a1e10e145d1c6c> .
 
@@ -3301,6 +3414,10 @@
     pl:concernsData c:PL-001 ;
     pl:hasAction c:PL-014 ;
     pl:hasCertainty pl:May ;
+    pl:inferredPurpose c:PL-009,
+        c:PL-010,
+        c:PL-011,
+        c:PL-013 ;
     pl:optOutAvailable "not_stated" ;
     pl:supportedBy <https://privacylens.example.org/data/statement/f68d5ee2b67f7ce7> .
 
@@ -3316,6 +3433,10 @@
     pl:concernsData c:PL-001 ;
     pl:hasAction c:PL-014 ;
     pl:hasCertainty pl:Does ;
+    pl:inferredPurpose c:PL-009,
+        c:PL-010,
+        c:PL-011,
+        c:PL-013 ;
     pl:optOutAvailable "yes" ;
     pl:supportedBy <https://privacylens.example.org/data/statement/021a5eca514926d1> .
 
@@ -3358,6 +3479,11 @@
     pl:concernsData c:PL-008 ;
     pl:hasAction c:PL-014 ;
     pl:hasCertainty pl:Does ;
+    pl:inferredPurpose c:PL-009,
+        c:PL-010,
+        c:PL-011,
+        c:PL-012,
+        c:PL-013 ;
     pl:optOutAvailable "not_stated" ;
     pl:supportedBy <https://privacylens.example.org/data/statement/20861d8fe56b657e> .
 
@@ -3481,6 +3607,11 @@
     pl:concernsData c:PL-001 ;
     pl:hasAction c:PL-014 ;
     pl:hasCertainty pl:May ;
+    pl:inferredPurpose c:PL-009,
+        c:PL-010,
+        c:PL-011,
+        c:PL-012,
+        c:PL-013 ;
     pl:optOutAvailable "not_stated" ;
     pl:supportedBy <https://privacylens.example.org/data/statement/6c0f800089c8b201> .
 
@@ -3648,6 +3779,11 @@
     pl:concernsData c:PL-007 ;
     pl:hasAction c:PL-014 ;
     pl:hasCertainty pl:Does ;
+    pl:inferredPurpose c:PL-009,
+        c:PL-010,
+        c:PL-011,
+        c:PL-012,
+        c:PL-013 ;
     pl:optOutAvailable "not_stated" ;
     pl:supportedBy <https://privacylens.example.org/data/statement/a5abc35bd1cd9640> .
 
@@ -3655,6 +3791,10 @@
     pl:concernsData c:PL-007 ;
     pl:hasAction c:PL-014 ;
     pl:hasCertainty pl:May ;
+    pl:inferredPurpose c:PL-009,
+        c:PL-010,
+        c:PL-011,
+        c:PL-013 ;
     pl:optOutAvailable "not_stated" ;
     pl:supportedBy <https://privacylens.example.org/data/statement/fffaa2db8e08d259> .
 
@@ -3905,6 +4045,11 @@
     pl:concernsData c:PL-001 ;
     pl:hasAction c:PL-014 ;
     pl:hasCertainty pl:Does ;
+    pl:inferredPurpose c:PL-009,
+        c:PL-010,
+        c:PL-011,
+        c:PL-012,
+        c:PL-013 ;
     pl:optOutAvailable "not_stated" ;
     pl:supportedBy <https://privacylens.example.org/data/statement/a2517059b4f85fe9> .
 
@@ -3999,6 +4144,11 @@
     pl:concernsData c:PL-001 ;
     pl:hasAction c:PL-014 ;
     pl:hasCertainty pl:Does ;
+    pl:inferredPurpose c:PL-009,
+        c:PL-010,
+        c:PL-011,
+        c:PL-012,
+        c:PL-013 ;
     pl:optOutAvailable "not_stated" ;
     pl:recipientCategory c:PL-017 ;
     pl:supportedBy <https://privacylens.example.org/data/statement/41d017fccb965f18> .
@@ -4313,6 +4463,10 @@
     pl:concernsData c:PL-001 ;
     pl:hasAction c:PL-014 ;
     pl:hasCertainty pl:Does ;
+    pl:inferredPurpose c:PL-009,
+        c:PL-010,
+        c:PL-011,
+        c:PL-013 ;
     pl:optOutAvailable "not_stated" ;
     pl:supportedBy <https://privacylens.example.org/data/statement/323e90d8e9694ac6> .
 
@@ -4371,6 +4525,11 @@
     pl:concernsData c:PL-006 ;
     pl:hasAction c:PL-014 ;
     pl:hasCertainty pl:Does ;
+    pl:inferredPurpose c:PL-009,
+        c:PL-010,
+        c:PL-011,
+        c:PL-012,
+        c:PL-013 ;
     pl:optOutAvailable "not_stated" ;
     pl:supportedBy <https://privacylens.example.org/data/statement/43aa00e0a2e221ed> .
 
@@ -4442,6 +4601,10 @@
     pl:concernsData c:PL-001 ;
     pl:hasAction c:PL-014 ;
     pl:hasCertainty pl:May ;
+    pl:inferredPurpose c:PL-009,
+        c:PL-010,
+        c:PL-011,
+        c:PL-013 ;
     pl:optOutAvailable "not_stated" ;
     pl:supportedBy <https://privacylens.example.org/data/statement/9c07cee497ee32a5> .
 
@@ -4614,6 +4777,10 @@
     pl:concernsData c:PL-003 ;
     pl:hasAction c:PL-014 ;
     pl:hasCertainty pl:May ;
+    pl:inferredPurpose c:PL-009,
+        c:PL-010,
+        c:PL-011,
+        c:PL-013 ;
     pl:optOutAvailable "not_stated" ;
     pl:supportedBy <https://privacylens.example.org/data/statement/2503429ce3092fc6> .
 
@@ -4621,6 +4788,10 @@
     pl:concernsData c:PL-001 ;
     pl:hasAction c:PL-014 ;
     pl:hasCertainty pl:Does ;
+    pl:inferredPurpose c:PL-009,
+        c:PL-010,
+        c:PL-011,
+        c:PL-013 ;
     pl:optOutAvailable "not_stated" ;
     pl:supportedBy <https://privacylens.example.org/data/statement/6176de354b3301c8> .
 
@@ -4745,6 +4916,11 @@
     pl:concernsData c:PL-006 ;
     pl:hasAction c:PL-014 ;
     pl:hasCertainty pl:Does ;
+    pl:inferredPurpose c:PL-009,
+        c:PL-010,
+        c:PL-011,
+        c:PL-012,
+        c:PL-013 ;
     pl:optOutAvailable "not_stated" ;
     pl:supportedBy <https://privacylens.example.org/data/statement/15dd14d7ae7706f5> .
 
@@ -4767,6 +4943,10 @@
     pl:concernsData c:PL-008 ;
     pl:hasAction c:PL-014 ;
     pl:hasCertainty pl:Does ;
+    pl:inferredPurpose c:PL-009,
+        c:PL-010,
+        c:PL-011,
+        c:PL-013 ;
     pl:optOutAvailable "not_stated" ;
     pl:supportedBy <https://privacylens.example.org/data/statement/8634ca51e2fd49de> .
 
@@ -4798,6 +4978,11 @@
     pl:concernsData c:PL-005 ;
     pl:hasAction c:PL-014 ;
     pl:hasCertainty pl:Does ;
+    pl:inferredPurpose c:PL-009,
+        c:PL-010,
+        c:PL-011,
+        c:PL-012,
+        c:PL-013 ;
     pl:optOutAvailable "not_stated" ;
     pl:supportedBy <https://privacylens.example.org/data/statement/e723da7ade9722b2> .
 
@@ -4805,6 +4990,11 @@
     pl:concernsData c:PL-006 ;
     pl:hasAction c:PL-014 ;
     pl:hasCertainty pl:Does ;
+    pl:inferredPurpose c:PL-009,
+        c:PL-010,
+        c:PL-011,
+        c:PL-012,
+        c:PL-013 ;
     pl:optOutAvailable "not_stated" ;
     pl:supportedBy <https://privacylens.example.org/data/statement/b73e96b52d527a31> .
 
@@ -4822,6 +5012,11 @@
     pl:concernsData c:PL-001 ;
     pl:hasAction c:PL-014 ;
     pl:hasCertainty pl:Does ;
+    pl:inferredPurpose c:PL-009,
+        c:PL-010,
+        c:PL-011,
+        c:PL-012,
+        c:PL-013 ;
     pl:optOutAvailable "not_stated" ;
     pl:recipientCategory c:PL-017 ;
     pl:supportedBy <https://privacylens.example.org/data/statement/31744e554034d7fe> .
@@ -4989,6 +5184,10 @@
     pl:concernsData c:PL-001 ;
     pl:hasAction c:PL-014 ;
     pl:hasCertainty pl:Does ;
+    pl:inferredPurpose c:PL-009,
+        c:PL-010,
+        c:PL-011,
+        c:PL-013 ;
     pl:optOutAvailable "not_stated" ;
     pl:supportedBy <https://privacylens.example.org/data/statement/1378ecf43aa657ac> .
 
@@ -5078,6 +5277,11 @@
     pl:concernsData c:PL-001 ;
     pl:hasAction c:PL-014 ;
     pl:hasCertainty pl:Does ;
+    pl:inferredPurpose c:PL-009,
+        c:PL-010,
+        c:PL-011,
+        c:PL-012,
+        c:PL-013 ;
     pl:optOutAvailable "not_stated" ;
     pl:supportedBy <https://privacylens.example.org/data/statement/524e297c1a1e86ba> .
 
@@ -5108,6 +5312,10 @@
     pl:concernsData c:PL-005 ;
     pl:hasAction c:PL-014 ;
     pl:hasCertainty pl:May ;
+    pl:inferredPurpose c:PL-009,
+        c:PL-010,
+        c:PL-011,
+        c:PL-013 ;
     pl:optOutAvailable "not_stated" ;
     pl:supportedBy <https://privacylens.example.org/data/statement/9767189709dab54b> .
 
@@ -5318,6 +5526,10 @@
     pl:concernsData c:PL-003 ;
     pl:hasAction c:PL-014 ;
     pl:hasCertainty pl:Does ;
+    pl:inferredPurpose c:PL-009,
+        c:PL-010,
+        c:PL-011,
+        c:PL-013 ;
     pl:optOutAvailable "not_stated" ;
     pl:supportedBy <https://privacylens.example.org/data/statement/fd24ef09d7ffb42e> .
 
@@ -5579,6 +5791,11 @@
     pl:concernsData c:PL-007 ;
     pl:hasAction c:PL-014 ;
     pl:hasCertainty pl:Does ;
+    pl:inferredPurpose c:PL-009,
+        c:PL-010,
+        c:PL-011,
+        c:PL-012,
+        c:PL-013 ;
     pl:optOutAvailable "not_stated" ;
     pl:supportedBy <https://privacylens.example.org/data/statement/1da8f4507dca0dfd> .
 
@@ -5611,6 +5828,10 @@
     pl:concernsData c:PL-007 ;
     pl:hasAction c:PL-014 ;
     pl:hasCertainty pl:Does ;
+    pl:inferredPurpose c:PL-009,
+        c:PL-010,
+        c:PL-011,
+        c:PL-013 ;
     pl:optOutAvailable "not_stated" ;
     pl:supportedBy <https://privacylens.example.org/data/statement/fd4b26b5fadeaadb> .
 
@@ -5634,6 +5855,11 @@
     pl:concernsData c:PL-001 ;
     pl:hasAction c:PL-014 ;
     pl:hasCertainty pl:Does ;
+    pl:inferredPurpose c:PL-009,
+        c:PL-010,
+        c:PL-011,
+        c:PL-012,
+        c:PL-013 ;
     pl:optOutAvailable "not_stated" ;
     pl:supportedBy <https://privacylens.example.org/data/statement/958adb14439746be> .
 
@@ -5641,6 +5867,10 @@
     pl:concernsData c:PL-006 ;
     pl:hasAction c:PL-014 ;
     pl:hasCertainty pl:May ;
+    pl:inferredPurpose c:PL-009,
+        c:PL-010,
+        c:PL-011,
+        c:PL-013 ;
     pl:optOutAvailable "not_stated" ;
     pl:supportedBy <https://privacylens.example.org/data/statement/dd9e793faecc9d08> .
 
@@ -5713,6 +5943,11 @@
     pl:concernsData c:PL-006 ;
     pl:hasAction c:PL-014 ;
     pl:hasCertainty pl:Does ;
+    pl:inferredPurpose c:PL-009,
+        c:PL-010,
+        c:PL-011,
+        c:PL-012,
+        c:PL-013 ;
     pl:optOutAvailable "not_stated" ;
     pl:supportedBy <https://privacylens.example.org/data/statement/7a360a1c0d1f9add> .
 
@@ -5829,6 +6064,10 @@
     pl:concernsData c:PL-001 ;
     pl:hasAction c:PL-014 ;
     pl:hasCertainty pl:May ;
+    pl:inferredPurpose c:PL-009,
+        c:PL-010,
+        c:PL-011,
+        c:PL-013 ;
     pl:optOutAvailable "not_stated" ;
     pl:supportedBy <https://privacylens.example.org/data/statement/b9f2162634e2575d> .
 
@@ -6086,6 +6325,10 @@
     pl:concernsData c:PL-001 ;
     pl:hasAction c:PL-014 ;
     pl:hasCertainty pl:Does ;
+    pl:inferredPurpose c:PL-009,
+        c:PL-010,
+        c:PL-011,
+        c:PL-013 ;
     pl:optOutAvailable "not_stated" ;
     pl:supportedBy <https://privacylens.example.org/data/statement/f7c3bb3962ba455f> .
 
@@ -6109,6 +6352,11 @@
     pl:concernsData c:PL-008 ;
     pl:hasAction c:PL-014 ;
     pl:hasCertainty pl:Does ;
+    pl:inferredPurpose c:PL-009,
+        c:PL-010,
+        c:PL-011,
+        c:PL-012,
+        c:PL-013 ;
     pl:optOutAvailable "not_stated" ;
     pl:supportedBy <https://privacylens.example.org/data/statement/1c07f2ee9fa33d9f> .
 
@@ -6265,6 +6513,10 @@
     pl:concernsData c:PL-007 ;
     pl:hasAction c:PL-014 ;
     pl:hasCertainty pl:Does ;
+    pl:inferredPurpose c:PL-009,
+        c:PL-010,
+        c:PL-011,
+        c:PL-013 ;
     pl:optOutAvailable "not_stated" ;
     pl:supportedBy <https://privacylens.example.org/data/statement/5edac4342bfd8a45> .
 
@@ -6338,6 +6590,10 @@
     pl:concernsData c:PL-008 ;
     pl:hasAction c:PL-014 ;
     pl:hasCertainty pl:Does ;
+    pl:inferredPurpose c:PL-009,
+        c:PL-010,
+        c:PL-011,
+        c:PL-013 ;
     pl:optOutAvailable "not_stated" ;
     pl:supportedBy <https://privacylens.example.org/data/statement/ee8856ef5fec3b85> .
 
@@ -6403,6 +6659,10 @@
     pl:concernsData c:PL-006 ;
     pl:hasAction c:PL-014 ;
     pl:hasCertainty pl:Does ;
+    pl:inferredPurpose c:PL-009,
+        c:PL-010,
+        c:PL-011,
+        c:PL-013 ;
     pl:optOutAvailable "not_stated" ;
     pl:supportedBy <https://privacylens.example.org/data/statement/b3185b58fd191da0> .
 
@@ -6536,6 +6796,11 @@
     pl:concernsData c:PL-003 ;
     pl:hasAction c:PL-014 ;
     pl:hasCertainty pl:May ;
+    pl:inferredPurpose c:PL-009,
+        c:PL-010,
+        c:PL-011,
+        c:PL-012,
+        c:PL-013 ;
     pl:optOutAvailable "not_stated" ;
     pl:supportedBy <https://privacylens.example.org/data/statement/7160f8e30491bdee> .
 
@@ -6635,6 +6900,10 @@
     pl:concernsData c:PL-001 ;
     pl:hasAction c:PL-014 ;
     pl:hasCertainty pl:May ;
+    pl:inferredPurpose c:PL-009,
+        c:PL-010,
+        c:PL-011,
+        c:PL-013 ;
     pl:optOutAvailable "not_stated" ;
     pl:supportedBy <https://privacylens.example.org/data/statement/dd9e793faecc9d08> .
 
@@ -6691,6 +6960,11 @@
     pl:concernsData c:PL-007 ;
     pl:hasAction c:PL-014 ;
     pl:hasCertainty pl:Does ;
+    pl:inferredPurpose c:PL-009,
+        c:PL-010,
+        c:PL-011,
+        c:PL-012,
+        c:PL-013 ;
     pl:optOutAvailable "not_stated" ;
     pl:supportedBy <https://privacylens.example.org/data/statement/d23df9439854723c> .
 
@@ -6809,6 +7083,8 @@
     pl:concernsData c:PL-001 ;
     pl:hasAction c:PL-014 ;
     pl:hasCertainty pl:May ;
+    pl:inferredPurpose c:PL-009,
+        c:PL-011 ;
     pl:optOutAvailable "not_stated" ;
     pl:supportedBy <https://privacylens.example.org/data/statement/281e0a1f63278c71> .
 
@@ -7013,6 +7289,11 @@
     pl:concernsData c:PL-008 ;
     pl:hasAction c:PL-014 ;
     pl:hasCertainty pl:Does ;
+    pl:inferredPurpose c:PL-009,
+        c:PL-010,
+        c:PL-011,
+        c:PL-012,
+        c:PL-013 ;
     pl:optOutAvailable "not_stated" ;
     pl:supportedBy <https://privacylens.example.org/data/statement/3e106a7d41ebeb25> .
 
@@ -7247,6 +7528,11 @@
     pl:concernsData c:PL-006 ;
     pl:hasAction c:PL-014 ;
     pl:hasCertainty pl:Does ;
+    pl:inferredPurpose c:PL-009,
+        c:PL-010,
+        c:PL-011,
+        c:PL-012,
+        c:PL-013 ;
     pl:optOutAvailable "not_stated" ;
     pl:supportedBy <https://privacylens.example.org/data/statement/c4cbc6c379983235> .
 
@@ -7264,6 +7550,10 @@
     pl:concernsData c:PL-001 ;
     pl:hasAction c:PL-014 ;
     pl:hasCertainty pl:May ;
+    pl:inferredPurpose c:PL-009,
+        c:PL-010,
+        c:PL-011,
+        c:PL-013 ;
     pl:optOutAvailable "not_stated" ;
     pl:supportedBy <https://privacylens.example.org/data/statement/72ae98601719fc87> .
 
@@ -7344,6 +7634,11 @@
     pl:concernsData c:PL-008 ;
     pl:hasAction c:PL-014 ;
     pl:hasCertainty pl:Does ;
+    pl:inferredPurpose c:PL-009,
+        c:PL-010,
+        c:PL-011,
+        c:PL-012,
+        c:PL-013 ;
     pl:optOutAvailable "not_stated" ;
     pl:supportedBy <https://privacylens.example.org/data/statement/8f600e67fcf51bf1> .
 
@@ -7351,6 +7646,11 @@
     pl:concernsData c:PL-008 ;
     pl:hasAction c:PL-014 ;
     pl:hasCertainty pl:Does ;
+    pl:inferredPurpose c:PL-009,
+        c:PL-010,
+        c:PL-011,
+        c:PL-012,
+        c:PL-013 ;
     pl:optOutAvailable "not_stated" ;
     pl:supportedBy <https://privacylens.example.org/data/statement/a1c7f6f8708295e9> .
 
@@ -7376,6 +7676,11 @@
     pl:concernsData c:PL-007 ;
     pl:hasAction c:PL-014 ;
     pl:hasCertainty pl:Does ;
+    pl:inferredPurpose c:PL-009,
+        c:PL-010,
+        c:PL-011,
+        c:PL-012,
+        c:PL-013 ;
     pl:optOutAvailable "not_stated" ;
     pl:supportedBy <https://privacylens.example.org/data/statement/c081fc60a13b19f7> .
 
@@ -7392,6 +7697,8 @@
     pl:concernsData c:PL-001 ;
     pl:hasAction c:PL-014 ;
     pl:hasCertainty pl:Does ;
+    pl:inferredPurpose c:PL-009,
+        c:PL-011 ;
     pl:optOutAvailable "not_stated" ;
     pl:supportedBy <https://privacylens.example.org/data/statement/9bfa19e9ef5d814e> .
 
@@ -7399,6 +7706,11 @@
     pl:concernsData c:PL-006 ;
     pl:hasAction c:PL-014 ;
     pl:hasCertainty pl:Does ;
+    pl:inferredPurpose c:PL-009,
+        c:PL-010,
+        c:PL-011,
+        c:PL-012,
+        c:PL-013 ;
     pl:optOutAvailable "not_stated" ;
     pl:supportedBy <https://privacylens.example.org/data/statement/db85d7ed41ec84a3> .
 
@@ -7533,6 +7845,10 @@
     pl:concernsData c:PL-005 ;
     pl:hasAction c:PL-014 ;
     pl:hasCertainty pl:May ;
+    pl:inferredPurpose c:PL-009,
+        c:PL-010,
+        c:PL-011,
+        c:PL-013 ;
     pl:optOutAvailable "not_stated" ;
     pl:supportedBy <https://privacylens.example.org/data/statement/f68d5ee2b67f7ce7> .
 
@@ -7639,6 +7955,10 @@
     pl:concernsData c:PL-001 ;
     pl:hasAction c:PL-014 ;
     pl:hasCertainty pl:May ;
+    pl:inferredPurpose c:PL-009,
+        c:PL-010,
+        c:PL-011,
+        c:PL-013 ;
     pl:optOutAvailable "not_stated" ;
     pl:supportedBy <https://privacylens.example.org/data/statement/1f8d4ef8490f63f8> .
 
@@ -7754,6 +8074,10 @@
     pl:concernsData c:PL-001 ;
     pl:hasAction c:PL-014 ;
     pl:hasCertainty pl:Does ;
+    pl:inferredPurpose c:PL-009,
+        c:PL-010,
+        c:PL-011,
+        c:PL-013 ;
     pl:optOutAvailable "not_stated" ;
     pl:supportedBy <https://privacylens.example.org/data/statement/2bfdd6d648948354> .
 
@@ -7769,6 +8093,10 @@
     pl:concernsData c:PL-008 ;
     pl:hasAction c:PL-014 ;
     pl:hasCertainty pl:Does ;
+    pl:inferredPurpose c:PL-009,
+        c:PL-010,
+        c:PL-011,
+        c:PL-013 ;
     pl:optOutAvailable "not_stated" ;
     pl:supportedBy <https://privacylens.example.org/data/statement/d4988dd62ecccfd7> .
 
@@ -7801,6 +8129,10 @@
     pl:concernsData c:PL-001 ;
     pl:hasAction c:PL-014 ;
     pl:hasCertainty pl:Does ;
+    pl:inferredPurpose c:PL-009,
+        c:PL-010,
+        c:PL-011,
+        c:PL-013 ;
     pl:optOutAvailable "not_stated" ;
     pl:supportedBy <https://privacylens.example.org/data/statement/9bb5af5b1dcfd3ba> .
 
@@ -7808,6 +8140,10 @@
     pl:concernsData c:PL-001 ;
     pl:hasAction c:PL-014 ;
     pl:hasCertainty pl:Does ;
+    pl:inferredPurpose c:PL-009,
+        c:PL-010,
+        c:PL-011,
+        c:PL-013 ;
     pl:optOutAvailable "not_stated" ;
     pl:supportedBy <https://privacylens.example.org/data/statement/678028e9263d42f5> .
 
@@ -7879,6 +8215,10 @@
     pl:concernsData c:PL-005 ;
     pl:hasAction c:PL-014 ;
     pl:hasCertainty pl:May ;
+    pl:inferredPurpose c:PL-009,
+        c:PL-010,
+        c:PL-011,
+        c:PL-013 ;
     pl:optOutAvailable "not_stated" ;
     pl:supportedBy <https://privacylens.example.org/data/statement/826b5853afff217a> .
 
@@ -8011,6 +8351,10 @@
     pl:concernsData c:PL-006 ;
     pl:hasAction c:PL-014 ;
     pl:hasCertainty pl:Does ;
+    pl:inferredPurpose c:PL-009,
+        c:PL-010,
+        c:PL-011,
+        c:PL-013 ;
     pl:optOutAvailable "not_stated" ;
     pl:supportedBy <https://privacylens.example.org/data/statement/a3d3dba6b27db1c5> .
 
@@ -8018,6 +8362,11 @@
     pl:concernsData c:PL-006 ;
     pl:hasAction c:PL-014 ;
     pl:hasCertainty pl:Does ;
+    pl:inferredPurpose c:PL-009,
+        c:PL-010,
+        c:PL-011,
+        c:PL-012,
+        c:PL-013 ;
     pl:optOutAvailable "not_stated" ;
     pl:supportedBy <https://privacylens.example.org/data/statement/8f600e67fcf51bf1> .
 
@@ -8191,6 +8540,10 @@
     pl:concernsData c:PL-001 ;
     pl:hasAction c:PL-014 ;
     pl:hasCertainty pl:Does ;
+    pl:inferredPurpose c:PL-009,
+        c:PL-010,
+        c:PL-011,
+        c:PL-013 ;
     pl:optOutAvailable "not_stated" ;
     pl:supportedBy <https://privacylens.example.org/data/statement/8edd12fe4fc6f665> .
 
@@ -8232,6 +8585,11 @@
     pl:concernsData c:PL-008 ;
     pl:hasAction c:PL-014 ;
     pl:hasCertainty pl:Does ;
+    pl:inferredPurpose c:PL-009,
+        c:PL-010,
+        c:PL-011,
+        c:PL-012,
+        c:PL-013 ;
     pl:optOutAvailable "not_stated" ;
     pl:supportedBy <https://privacylens.example.org/data/statement/4df09bd9ad977b4b> .
 
@@ -8302,6 +8660,9 @@
     pl:concernsData c:PL-008 ;
     pl:hasAction c:PL-014 ;
     pl:hasCertainty pl:May ;
+    pl:inferredPurpose c:PL-009,
+        c:PL-011,
+        c:PL-013 ;
     pl:optOutAvailable "not_stated" ;
     pl:supportedBy <https://privacylens.example.org/data/statement/0ecadce78ed6d12f> .
 
@@ -8317,6 +8678,11 @@
     pl:concernsData c:PL-005 ;
     pl:hasAction c:PL-014 ;
     pl:hasCertainty pl:Does ;
+    pl:inferredPurpose c:PL-009,
+        c:PL-010,
+        c:PL-011,
+        c:PL-012,
+        c:PL-013 ;
     pl:optOutAvailable "not_stated" ;
     pl:supportedBy <https://privacylens.example.org/data/statement/b181d0688d12b8c4> .
 
@@ -8381,6 +8747,10 @@
     pl:concernsData c:PL-005 ;
     pl:hasAction c:PL-014 ;
     pl:hasCertainty pl:May ;
+    pl:inferredPurpose c:PL-009,
+        c:PL-010,
+        c:PL-011,
+        c:PL-013 ;
     pl:optOutAvailable "not_stated" ;
     pl:supportedBy <https://privacylens.example.org/data/statement/dd9e793faecc9d08> .
 
@@ -8422,6 +8792,11 @@
     pl:concernsData c:PL-006 ;
     pl:hasAction c:PL-014 ;
     pl:hasCertainty pl:Does ;
+    pl:inferredPurpose c:PL-009,
+        c:PL-010,
+        c:PL-011,
+        c:PL-012,
+        c:PL-013 ;
     pl:optOutAvailable "not_stated" ;
     pl:supportedBy <https://privacylens.example.org/data/statement/cba394b8e7e3a446> .
 
@@ -8829,6 +9204,10 @@
     pl:concernsData c:PL-001 ;
     pl:hasAction c:PL-014 ;
     pl:hasCertainty pl:Does ;
+    pl:inferredPurpose c:PL-009,
+        c:PL-010,
+        c:PL-011,
+        c:PL-013 ;
     pl:optOutAvailable "not_stated" ;
     pl:supportedBy <https://privacylens.example.org/data/statement/9f90a01a8c3c1efb> .
 
@@ -8852,6 +9231,10 @@
     pl:concernsData c:PL-001 ;
     pl:hasAction c:PL-014 ;
     pl:hasCertainty pl:Does ;
+    pl:inferredPurpose c:PL-009,
+        c:PL-010,
+        c:PL-011,
+        c:PL-013 ;
     pl:optOutAvailable "not_stated" ;
     pl:supportedBy <https://privacylens.example.org/data/statement/58ce712fdc58e22b> .
 
@@ -8884,6 +9267,11 @@
     pl:concernsData c:PL-001 ;
     pl:hasAction c:PL-014 ;
     pl:hasCertainty pl:Does ;
+    pl:inferredPurpose c:PL-009,
+        c:PL-010,
+        c:PL-011,
+        c:PL-012,
+        c:PL-013 ;
     pl:optOutAvailable "not_stated" ;
     pl:supportedBy <https://privacylens.example.org/data/statement/81d2b59ed196556b> .
 
@@ -8917,6 +9305,11 @@
     pl:concernsData c:PL-001 ;
     pl:hasAction c:PL-014 ;
     pl:hasCertainty pl:Does ;
+    pl:inferredPurpose c:PL-009,
+        c:PL-010,
+        c:PL-011,
+        c:PL-012,
+        c:PL-013 ;
     pl:optOutAvailable "not_stated" ;
     pl:supportedBy <https://privacylens.example.org/data/statement/f5c159816a5b7789> .
 
@@ -8924,6 +9317,10 @@
     pl:concernsData c:PL-007 ;
     pl:hasAction c:PL-014 ;
     pl:hasCertainty pl:Does ;
+    pl:inferredPurpose c:PL-009,
+        c:PL-010,
+        c:PL-011,
+        c:PL-013 ;
     pl:optOutAvailable "not_stated" ;
     pl:supportedBy <https://privacylens.example.org/data/statement/d4988dd62ecccfd7> .
 
@@ -8996,6 +9393,10 @@
     pl:concernsData c:PL-006 ;
     pl:hasAction c:PL-014 ;
     pl:hasCertainty pl:May ;
+    pl:inferredPurpose c:PL-009,
+        c:PL-010,
+        c:PL-011,
+        c:PL-013 ;
     pl:optOutAvailable "not_stated" ;
     pl:supportedBy <https://privacylens.example.org/data/statement/55138e7e703dfba6> .
 
@@ -9083,6 +9484,11 @@
     pl:concernsData c:PL-008 ;
     pl:hasAction c:PL-014 ;
     pl:hasCertainty pl:Does ;
+    pl:inferredPurpose c:PL-009,
+        c:PL-010,
+        c:PL-011,
+        c:PL-012,
+        c:PL-013 ;
     pl:optOutAvailable "not_stated" ;
     pl:supportedBy <https://privacylens.example.org/data/statement/492fe4b4ea3bcce3> .
 
@@ -9090,6 +9496,10 @@
     pl:concernsData c:PL-001 ;
     pl:hasAction c:PL-014 ;
     pl:hasCertainty pl:Does ;
+    pl:inferredPurpose c:PL-009,
+        c:PL-010,
+        c:PL-011,
+        c:PL-013 ;
     pl:optOutAvailable "not_stated" ;
     pl:supportedBy <https://privacylens.example.org/data/statement/aa42ce0ca3046c52> .
 
@@ -9141,6 +9551,11 @@
     pl:concernsData c:PL-008 ;
     pl:hasAction c:PL-014 ;
     pl:hasCertainty pl:Does ;
+    pl:inferredPurpose c:PL-009,
+        c:PL-010,
+        c:PL-011,
+        c:PL-012,
+        c:PL-013 ;
     pl:optOutAvailable "not_stated" ;
     pl:supportedBy <https://privacylens.example.org/data/statement/023b46ffdf37c88e> .
 
@@ -9217,6 +9632,10 @@
     pl:concernsData c:PL-001 ;
     pl:hasAction c:PL-014 ;
     pl:hasCertainty pl:Does ;
+    pl:inferredPurpose c:PL-009,
+        c:PL-010,
+        c:PL-011,
+        c:PL-013 ;
     pl:optOutAvailable "not_stated" ;
     pl:supportedBy <https://privacylens.example.org/data/statement/6d31fc1a2a24364c> .
 
@@ -9314,6 +9733,10 @@
     pl:concernsData c:PL-001 ;
     pl:hasAction c:PL-014 ;
     pl:hasCertainty pl:Does ;
+    pl:inferredPurpose c:PL-009,
+        c:PL-010,
+        c:PL-011,
+        c:PL-013 ;
     pl:optOutAvailable "not_stated" ;
     pl:supportedBy <https://privacylens.example.org/data/statement/caadee11bec0cfb6> .
 
@@ -9338,6 +9761,11 @@
     pl:concernsData c:PL-007 ;
     pl:hasAction c:PL-014 ;
     pl:hasCertainty pl:Does ;
+    pl:inferredPurpose c:PL-009,
+        c:PL-010,
+        c:PL-011,
+        c:PL-012,
+        c:PL-013 ;
     pl:optOutAvailable "not_stated" ;
     pl:supportedBy <https://privacylens.example.org/data/statement/9ed532ebfd08eb37> .
 
@@ -9587,6 +10015,10 @@
     pl:concernsData c:PL-001 ;
     pl:hasAction c:PL-014 ;
     pl:hasCertainty pl:Does ;
+    pl:inferredPurpose c:PL-009,
+        c:PL-010,
+        c:PL-011,
+        c:PL-013 ;
     pl:optOutAvailable "not_stated" ;
     pl:supportedBy <https://privacylens.example.org/data/statement/926ffcbc27efb8e5> .
 
@@ -9635,6 +10067,10 @@
     pl:concernsData c:PL-001 ;
     pl:hasAction c:PL-014 ;
     pl:hasCertainty pl:Does ;
+    pl:inferredPurpose c:PL-009,
+        c:PL-010,
+        c:PL-011,
+        c:PL-013 ;
     pl:optOutAvailable "not_stated" ;
     pl:supportedBy <https://privacylens.example.org/data/statement/0a77c0e4771fc4a7> .
 
@@ -9667,6 +10103,11 @@
     pl:concernsData c:PL-005 ;
     pl:hasAction c:PL-014 ;
     pl:hasCertainty pl:Does ;
+    pl:inferredPurpose c:PL-009,
+        c:PL-010,
+        c:PL-011,
+        c:PL-012,
+        c:PL-013 ;
     pl:optOutAvailable "not_stated" ;
     pl:supportedBy <https://privacylens.example.org/data/statement/190834b4b7238331> .
 
@@ -9732,6 +10173,10 @@
     pl:concernsData c:PL-001 ;
     pl:hasAction c:PL-014 ;
     pl:hasCertainty pl:May ;
+    pl:inferredPurpose c:PL-009,
+        c:PL-010,
+        c:PL-011,
+        c:PL-013 ;
     pl:optOutAvailable "not_stated" ;
     pl:supportedBy <https://privacylens.example.org/data/statement/ef2033a127c01813> .
 
@@ -9887,6 +10332,10 @@
     pl:concernsData c:PL-007 ;
     pl:hasAction c:PL-014 ;
     pl:hasCertainty pl:Does ;
+    pl:inferredPurpose c:PL-009,
+        c:PL-010,
+        c:PL-011,
+        c:PL-013 ;
     pl:optOutAvailable "not_stated" ;
     pl:supportedBy <https://privacylens.example.org/data/statement/21c5e5486bb6ebf9> .
 
@@ -9894,6 +10343,11 @@
     pl:concernsData c:PL-008 ;
     pl:hasAction c:PL-014 ;
     pl:hasCertainty pl:Does ;
+    pl:inferredPurpose c:PL-009,
+        c:PL-010,
+        c:PL-011,
+        c:PL-012,
+        c:PL-013 ;
     pl:optOutAvailable "not_stated" ;
     pl:supportedBy <https://privacylens.example.org/data/statement/665856ad51c6adb9> .
 
@@ -9943,6 +10397,10 @@
     pl:concernsData c:PL-001 ;
     pl:hasAction c:PL-014 ;
     pl:hasCertainty pl:May ;
+    pl:inferredPurpose c:PL-009,
+        c:PL-010,
+        c:PL-011,
+        c:PL-013 ;
     pl:optOutAvailable "not_stated" ;
     pl:supportedBy <https://privacylens.example.org/data/statement/826b5853afff217a> .
 
@@ -9992,6 +10450,11 @@
     pl:concernsData c:PL-001 ;
     pl:hasAction c:PL-014 ;
     pl:hasCertainty pl:Does ;
+    pl:inferredPurpose c:PL-009,
+        c:PL-010,
+        c:PL-011,
+        c:PL-012,
+        c:PL-013 ;
     pl:optOutAvailable "not_stated" ;
     pl:supportedBy <https://privacylens.example.org/data/statement/5b42ae5474b0eb98> .
 
@@ -10107,6 +10570,10 @@
     pl:concernsData c:PL-001 ;
     pl:hasAction c:PL-014 ;
     pl:hasCertainty pl:Does ;
+    pl:inferredPurpose c:PL-009,
+        c:PL-010,
+        c:PL-011,
+        c:PL-013 ;
     pl:optOutAvailable "not_stated" ;
     pl:supportedBy <https://privacylens.example.org/data/statement/b0dc818afc249d87> .
 
@@ -10165,6 +10632,11 @@
     pl:concernsData c:PL-008 ;
     pl:hasAction c:PL-014 ;
     pl:hasCertainty pl:Does ;
+    pl:inferredPurpose c:PL-009,
+        c:PL-010,
+        c:PL-011,
+        c:PL-012,
+        c:PL-013 ;
     pl:optOutAvailable "not_stated" ;
     pl:supportedBy <https://privacylens.example.org/data/statement/277ede863e9cd851> .
 
@@ -10255,6 +10727,10 @@
     pl:concernsData c:PL-008 ;
     pl:hasAction c:PL-014 ;
     pl:hasCertainty pl:Does ;
+    pl:inferredPurpose c:PL-009,
+        c:PL-010,
+        c:PL-011,
+        c:PL-013 ;
     pl:optOutAvailable "not_stated" ;
     pl:supportedBy <https://privacylens.example.org/data/statement/c59a38a4a2f79af6> .
 
@@ -10262,6 +10738,11 @@
     pl:concernsData c:PL-008 ;
     pl:hasAction c:PL-014 ;
     pl:hasCertainty pl:Does ;
+    pl:inferredPurpose c:PL-009,
+        c:PL-010,
+        c:PL-011,
+        c:PL-012,
+        c:PL-013 ;
     pl:optOutAvailable "not_stated" ;
     pl:supportedBy <https://privacylens.example.org/data/statement/0f24ae5ee241c97f> .
 
@@ -10269,6 +10750,11 @@
     pl:concernsData c:PL-001 ;
     pl:hasAction c:PL-014 ;
     pl:hasCertainty pl:Does ;
+    pl:inferredPurpose c:PL-009,
+        c:PL-010,
+        c:PL-011,
+        c:PL-012,
+        c:PL-013 ;
     pl:optOutAvailable "not_stated" ;
     pl:supportedBy <https://privacylens.example.org/data/statement/877b3594b2df9239> .
 
@@ -10326,6 +10812,11 @@
     pl:concernsData c:PL-024 ;
     pl:hasAction c:PL-014 ;
     pl:hasCertainty pl:May ;
+    pl:inferredPurpose c:PL-009,
+        c:PL-010,
+        c:PL-011,
+        c:PL-012,
+        c:PL-013 ;
     pl:optOutAvailable "not_stated" ;
     pl:supportedBy <https://privacylens.example.org/data/statement/56fc02f2224bafeb> .
 
@@ -10695,6 +11186,10 @@
     pl:concernsData c:PL-008 ;
     pl:hasAction c:PL-014 ;
     pl:hasCertainty pl:Does ;
+    pl:inferredPurpose c:PL-009,
+        c:PL-010,
+        c:PL-011,
+        c:PL-013 ;
     pl:optOutAvailable "not_stated" ;
     pl:supportedBy <https://privacylens.example.org/data/statement/da7618f56a1db484> .
 
@@ -10754,6 +11249,10 @@
     pl:concernsData c:PL-005 ;
     pl:hasAction c:PL-014 ;
     pl:hasCertainty pl:May ;
+    pl:inferredPurpose c:PL-009,
+        c:PL-010,
+        c:PL-011,
+        c:PL-013 ;
     pl:optOutAvailable "not_stated" ;
     pl:supportedBy <https://privacylens.example.org/data/statement/9c07cee497ee32a5> .
 
@@ -10834,6 +11333,10 @@
     pl:concernsData c:PL-001 ;
     pl:hasAction c:PL-014 ;
     pl:hasCertainty pl:Does ;
+    pl:inferredPurpose c:PL-009,
+        c:PL-010,
+        c:PL-011,
+        c:PL-013 ;
     pl:optOutAvailable "not_stated" ;
     pl:supportedBy <https://privacylens.example.org/data/statement/8047a37e5d99f30a> .
 
@@ -10849,6 +11352,10 @@
     pl:concernsData c:PL-005 ;
     pl:hasAction c:PL-014 ;
     pl:hasCertainty pl:Does ;
+    pl:inferredPurpose c:PL-009,
+        c:PL-010,
+        c:PL-011,
+        c:PL-013 ;
     pl:optOutAvailable "not_stated" ;
     pl:supportedBy <https://privacylens.example.org/data/statement/eada73edc3fd3144> .
 
@@ -10923,6 +11430,11 @@
     pl:concernsData c:PL-006 ;
     pl:hasAction c:PL-014 ;
     pl:hasCertainty pl:Does ;
+    pl:inferredPurpose c:PL-009,
+        c:PL-010,
+        c:PL-011,
+        c:PL-012,
+        c:PL-013 ;
     pl:optOutAvailable "not_stated" ;
     pl:supportedBy <https://privacylens.example.org/data/statement/32bf1666525b59c9> .
 
@@ -10971,6 +11483,11 @@
     pl:concernsData c:PL-006 ;
     pl:hasAction c:PL-014 ;
     pl:hasCertainty pl:Does ;
+    pl:inferredPurpose c:PL-009,
+        c:PL-010,
+        c:PL-011,
+        c:PL-012,
+        c:PL-013 ;
     pl:optOutAvailable "not_stated" ;
     pl:supportedBy <https://privacylens.example.org/data/statement/7729007c6bc9c607> .
 
@@ -10978,6 +11495,10 @@
     pl:concernsData c:PL-001 ;
     pl:hasAction c:PL-014 ;
     pl:hasCertainty pl:Does ;
+    pl:inferredPurpose c:PL-009,
+        c:PL-010,
+        c:PL-011,
+        c:PL-013 ;
     pl:optOutAvailable "not_stated" ;
     pl:supportedBy <https://privacylens.example.org/data/statement/3a7ebc8cedab9835> .
 
@@ -11027,6 +11548,10 @@
     pl:concernsData c:PL-003 ;
     pl:hasAction c:PL-014 ;
     pl:hasCertainty pl:May ;
+    pl:inferredPurpose c:PL-009,
+        c:PL-010,
+        c:PL-011,
+        c:PL-013 ;
     pl:optOutAvailable "not_stated" ;
     pl:supportedBy <https://privacylens.example.org/data/statement/f649ad925bfda7b3> .
 

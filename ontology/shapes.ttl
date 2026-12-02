@@ -28,6 +28,8 @@ pl:FlowShape a sh:NodeShape ;
                   sh:message "A flow needs at least one data type from the Data types scheme." ] ;
     sh:property [ sh:path pl:hasPurpose ; sh:node pl:PurposeConcept ;
                   sh:message "A flow's purpose must come from the Purposes scheme." ] ;
+    sh:property [ sh:path pl:inferredPurpose ; sh:node pl:PurposeConcept ;
+                  sh:message "An inferred purpose must come from the Purposes scheme." ] ;
     sh:property [ sh:path pl:recipientCategory ; sh:node pl:RecipientConcept ;
                   sh:message "A flow's recipient category must come from the Recipient categories scheme." ] ;
     sh:property [ sh:path pl:hasCertainty ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( pl:Does pl:May pl:DoesNot ) ;
@@ -88,11 +90,24 @@ pl:CollectPurposeShape a sh:NodeShape ;
     sh:targetClass pl:Flow ;
     sh:severity sh:Warning ;
     sh:sparql [ a sh:SPARQLConstraint ;
-        sh:message "Data is collected but no purpose is stated." ;
+        sh:message "Data is collected but no purpose is stated anywhere in the policy." ;
         sh:select """
             SELECT $this WHERE {
               $this <https://privacylens.example.org/ontology#hasAction> <https://privacylens.example.org/concept/PL-014> .
               FILTER NOT EXISTS { $this <https://privacylens.example.org/ontology#hasCertainty> <https://privacylens.example.org/ontology#DoesNot> }
+              FILTER NOT EXISTS { $this <https://privacylens.example.org/ontology#hasPurpose> ?purpose }
+              FILTER NOT EXISTS { $this <https://privacylens.example.org/ontology#inferredPurpose> ?inferred }
+            }""" ] .
+
+pl:InferredPurposeShape a sh:NodeShape ;
+    sh:targetClass pl:Flow ;
+    sh:severity sh:Info ;
+    sh:sparql [ a sh:SPARQLConstraint ;
+        sh:message "Purpose not in the same statement; inferred from elsewhere in the policy." ;
+        sh:select """
+            SELECT $this WHERE {
+              $this <https://privacylens.example.org/ontology#hasAction> <https://privacylens.example.org/concept/PL-014> ;
+                    <https://privacylens.example.org/ontology#inferredPurpose> ?inferred .
               FILTER NOT EXISTS { $this <https://privacylens.example.org/ontology#hasPurpose> ?purpose }
             }""" ] .
 

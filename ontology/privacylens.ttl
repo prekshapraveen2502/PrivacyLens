@@ -74,6 +74,9 @@ pl:hasFlow a owl:ObjectProperty ;
     rdfs:domain pl:Policy ;
     rdfs:range pl:Flow .
 
+pl:inferredPurpose a owl:ObjectProperty ;
+    rdfs:domain pl:Flow .
+
 pl:mappingStatus a owl:AnnotationProperty .
 
 pl:ofService a owl:ObjectProperty ;

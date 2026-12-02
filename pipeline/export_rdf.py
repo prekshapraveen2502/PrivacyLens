@@ -37,6 +37,7 @@ RETURN s.id AS service_id, s.name AS service,
        [(f)-[:HAS_ACTION]->(c:Concept) | c.id] AS actions,
        [(f)-[:OF_DATA]->(c:Concept) | c.id] AS data_types,
        [(f)-[:FOR_PURPOSE]->(c:Concept) | c.id] AS purposes,
+       [(f)-[:INFERRED_PURPOSE]->(c:Concept) | c.id] AS inferred_purposes,
        [(f)-[:TO_RECIPIENT]->(c:Concept) | c.id] AS recipients,
        [(f)-[:TO_ORGANISATION]->(o:Organisation) | o.name] AS organisations,
        [(f)-[:SUPPORTED_BY]->(st:Statement) | st.text] AS sentences
@@ -90,6 +91,8 @@ def main():
             g.add((flow, PL.concernsData, C[cid]))
         for cid in r["purposes"]:
             g.add((flow, PL.hasPurpose, C[cid]))
+        for cid in r["inferred_purposes"]:
+            g.add((flow, PL.inferredPurpose, C[cid]))
         for cid in r["recipients"]:
             g.add((flow, PL.recipientCategory, C[cid]))
         for name in r["organisations"]:

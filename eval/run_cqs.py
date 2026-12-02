@@ -477,12 +477,17 @@ def cq8(db, args):
     _, results, data = validate()
     gaps = [{**r, **describe(data, r["focus"])} for r in results
             if r["message"].startswith("Data is collected but no purpose")]
+    inferred = [{**r, **describe(data, r["focus"])} for r in results
+                if r["message"].startswith("Purpose not in the same statement")]
+    print(f"  Collection statements without a purpose in their own sentence: {len(gaps) + len(inferred)}")
+    print(f"    purpose inferred from elsewhere in the same policy: {len(inferred)}")
+    print(f"    no purpose stated anywhere in the policy:           {len(gaps)}\n")
 
     per_service = {}
     for g in gaps:
         per_service[g["service"]] = per_service.get(g["service"], 0) + 1
-    show([{"service": k, "flows_without_purpose": v} for k, v in sorted(per_service.items())],
-         ["service", "flows_without_purpose"])
+    show([{"service": k, "no_purpose_anywhere": v} for k, v in sorted(per_service.items())],
+         ["service", "no_purpose_anywhere"])
 
     key = args.service.lower()
     mine = [g for g in gaps if key in g["service"].lower() or key in g["policy"].lower()]
@@ -491,7 +496,7 @@ def cq8(db, args):
         t = by_type.setdefault((g["policy"], g["data_types"]), {"policy": g["policy"],
                                "data_type": g["data_types"], "flows": 0, "sentence": g["sentence"]})
         t["flows"] += 1
-    print(f"\n  {args.service}: data collected with no stated purpose")
+    print(f"\n  {args.service}: data collected with no purpose stated anywhere in the policy")
     show(sorted(by_type.values(), key=lambda t: -t["flows"]), ["policy", "data_type", "flows"])
     for t in list(by_type.values())[:5]:
         if t["sentence"]:
@@ -586,8 +591,11 @@ def cq7(db, args):
         if topic == "PL-027":
             if not collected:
                 return "not found", "no collection statements"
-            ok = len([f for f in collected if f not in no_purpose])
-            return ("stated" if ok == len(collected) else "partly"), f"{ok} of {len(collected)} collection statements give a purpose"
+            direct = sum(1 for f in collected if (f, PLN.hasPurpose, None) in data)
+            missing = sum(1 for f in collected if f in no_purpose)
+            inferred = len(collected) - direct - missing
+            detail = f"{direct} stated in the same sentence, {inferred} inferred from elsewhere, {missing} not stated anywhere"
+            return ("stated" if missing == 0 else "partly"), detail
         if topic == "PL-028":
             if not shared:
                 return "not found", "no sharing statements"
@@ -614,8 +622,8 @@ def cq7(db, args):
         print(f"\n  {checked} of {len(rows)} {law} disclosures can be checked from the graph: "
               f"{counts['stated']} stated, {counts['partly']} partly, {counts['not found']} not found. "
               f"{counts['not extracted']} are not extracted yet.")
-    print("  'Partly' and 'not found' are measured statement by statement; a policy may state a purpose")
-    print("  in a separate section that PrivacyLens does not link yet.")
+    print("  Purposes stated elsewhere in the policy count, through purpose inference")
+    print("  (pipeline/infer_purposes.py); inferred purposes are reported separately.")
 
 
 CQS = {

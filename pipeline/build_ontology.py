@@ -155,7 +155,8 @@ def add_schema(g):
         ("hasFlow", "Policy", "Flow"),
         ("hasAction", "Flow", None),          # -> concept in ActionScheme
         ("concernsData", "Flow", None),       # -> concept in DataTypeScheme
-        ("hasPurpose", "Flow", None),         # -> concept in PurposeScheme
+        ("hasPurpose", "Flow", None),         # -> concept in PurposeScheme (stated in the flow's sentence)
+        ("inferredPurpose", "Flow", None),    # -> purpose inherited from elsewhere in the same policy
         ("recipientCategory", "Flow", None),  # -> concept in RecipientScheme
         ("recipient", "Flow", "Organisation"),
         ("hasCertainty", "Flow", "Certainty"),
