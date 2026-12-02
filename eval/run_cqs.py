@@ -30,6 +30,7 @@ PREFIXES = """PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX c: <https://privacylens.example.org/concept/>
 PREFIX pl: <https://privacylens.example.org/ontology#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
 """
 
 
@@ -499,6 +500,124 @@ def cq8(db, args):
     print("  can be checked before publishing.")
 
 
+# ---------------------------------------------------------------- disclosure requirements (CQ7, CQ9)
+
+REQUIREMENTS_QUERY = """
+SELECT ?law ?requirement ?topicId ?topic ?ref WHERE {
+  ?l a pl:Law ; pl:requiresDisclosure ?r .
+  BIND(STRAFTER(STR(?l), "#") AS ?law)
+  ?r skos:prefLabel ?requirement ; skos:closeMatch ?t .
+  ?t skos:notation ?topicId ; skos:prefLabel ?topic .
+  OPTIONAL { ?r dcterms:source ?ref }
+}
+ORDER BY ?law ?ref
+"""
+
+# Disclosure topics PrivacyLens can check from the graph; everything else is "not extracted".
+CHECKABLE = {"PL-026": "data types", "PL-027": "purposes", "PL-028": "recipients",
+             "PL-029": "sale or sharing", "PL-037": "opt-out of sale or sharing"}
+
+
+def requirements(args):
+    explain("SPARQL (GraphDB): each law's disclosure requirements and the topic each maps to",
+            REQUIREMENTS_QUERY, args.explain)
+    rows = sparql(REQUIREMENTS_QUERY)
+    for r in rows:
+        r.setdefault("ref", "")
+        r["topic"] = r["topic"].replace("Disclosure: ", "")
+    return rows
+
+
+def cq9(db, args):
+    """My policy meets the California requirements in the ontology. What else would I
+    need to disclose to launch in India? (A set difference over disclosure topics.)"""
+    have, need = args.from_law.upper(), args.to_law.upper()
+    rows = requirements(args)
+    covered = {r["topicId"] for r in rows if r["law"] == have}
+    target = [r for r in rows if r["law"] == need]
+    extra = [r for r in target if r["topicId"] not in covered]
+    already = [r for r in target if r["topicId"] in covered]
+    print(f"  Going from {have} to {need}: {len(extra)} additional disclosures, "
+          f"{len(already)} already covered by {have} requirements.\n")
+    print("  Additional disclosures needed:")
+    show(extra, ["requirement", "topic", "ref"])
+    print(f"\n  Already covered by a {have} requirement on the same topic:")
+    show(already, ["requirement", "topic", "ref"])
+    print("\n  Based on the requirements recorded in the ontology; not legal advice.")
+
+
+def cq7(db, args):
+    """Which disclosures required by GDPR are missing from a policy? Each GDPR requirement
+    is checked against the policy's flows (SHACL warnings for purposes and recipients);
+    requirements PrivacyLens doesn't extract are reported as such."""
+    import sys
+    sys.path.insert(0, str(ROOT / "pipeline"))
+    from rdflib import Namespace
+    from rdflib.namespace import RDF, RDFS
+    from validate_shacl import validate
+
+    PLN = Namespace("https://privacylens.example.org/ontology#")
+    CN = Namespace("https://privacylens.example.org/concept/")
+    law = args.law.upper()
+    regions = {"GDPR": {"EEA", "Global"}, "CCPA": {"US", "Global"}, "DPDP": {"India", "Global"}}[law]
+
+    reqs = [r for r in requirements(args) if r["law"] == law]
+    _, results, data = validate()
+    no_purpose = {r["focus"] for r in results if r["message"].startswith("Data is collected but no purpose")}
+    no_recipient = {r["focus"] for r in results if r["message"].startswith("Data is shared or sold but no recipient")}
+
+    policies = []
+    for pol in data.subjects(RDF.type, PLN.Policy):
+        svc = data.value(pol, PLN.ofService)
+        sid = str(svc).rsplit("/", 1)[-1]
+        if sid == args.service and str(data.value(pol, PLN.region)) in regions:
+            policies.append(pol)
+    if not policies:
+        print(f"  {args.service} has no policy in the graph that {law} applies to ({', '.join(sorted(regions))}).")
+        return
+
+    def status(topic, flows):
+        live = [f for f in flows if data.value(f, PLN.hasCertainty) != PLN.DoesNot]
+        collected = [f for f in live if (f, PLN.hasAction, CN["PL-014"]) in data]
+        shared = [f for f in live if data.value(f, PLN.hasAction) in (CN["PL-015"], CN["PL-016"])]
+        if topic == "PL-026":
+            types = {d for f in collected for d in data.objects(f, PLN.concernsData)}
+            return ("stated", f"{len(types)} data types") if types else ("not found", "no collection statements")
+        if topic == "PL-027":
+            if not collected:
+                return "not found", "no collection statements"
+            ok = len([f for f in collected if f not in no_purpose])
+            return ("stated" if ok == len(collected) else "partly"), f"{ok} of {len(collected)} collection statements give a purpose"
+        if topic == "PL-028":
+            if not shared:
+                return "not found", "no sharing statements"
+            ok = len([f for f in shared if f not in no_recipient])
+            return ("stated" if ok == len(shared) else "partly"), f"{ok} of {len(shared)} sharing statements name a recipient"
+        if topic == "PL-029":
+            any_ss = [f for f in flows if data.value(f, PLN.hasAction) in (CN["PL-015"], CN["PL-016"])]
+            return ("stated", f"{len(any_ss)} sale/sharing statements") if any_ss else ("not found", "")
+        if topic == "PL-037":
+            opt = [f for f in shared if str(data.value(f, PLN.optOutAvailable)) == "yes"]
+            return ("stated", f"{len(opt)} sharing statements with an opt-out") if opt else ("not found", "")
+        return "not extracted", "PrivacyLens does not extract this yet"
+
+    for pol in policies:
+        flows = list(data.objects(pol, PLN.hasFlow))
+        print(f"\n  Policy: {data.value(pol, RDFS.label)}  ({len(flows)} flows)")
+        rows = []
+        for r in reqs:
+            st, detail = status(r["topicId"], flows)
+            rows.append({"requirement": r["requirement"], "ref": r["ref"], "status": st, "detail": detail})
+        show(rows, ["requirement", "ref", "status", "detail"])
+        counts = {k: sum(1 for x in rows if x["status"] == k) for k in ("stated", "partly", "not found", "not extracted")}
+        checked = len(rows) - counts["not extracted"]
+        print(f"\n  {checked} of {len(rows)} {law} disclosures can be checked from the graph: "
+              f"{counts['stated']} stated, {counts['partly']} partly, {counts['not found']} not found. "
+              f"{counts['not extracted']} are not extracted yet.")
+    print("  'Partly' and 'not found' are measured statement by statement; a policy may state a purpose")
+    print("  in a separate section that PrivacyLens does not link yet.")
+
+
 CQS = {
     "CQ1": ("Which services say they use data to train AI models, and can users opt out?", "Neo4j", cq1),
     "CQ2": ("Can I refuse AI training on my content for service X, and does it differ between the EU and California?",
@@ -510,7 +629,11 @@ CQS = {
             "GraphDB + Neo4j", cq5),
     "CQ6": ("How do two services (or one service's regional policies) differ in data, recipients and AI training?",
             "Neo4j", cq6),
+    "CQ7": ("Which disclosures required by a law (default GDPR) are missing from a policy?",
+            "GraphDB + SHACL", cq7),
     "CQ8": ("Which data types collected in a policy have no stated purpose?", "SHACL (RDF export)", cq8),
+    "CQ9": ("My policy meets one law's requirements; what else must I disclose under another?",
+            "GraphDB", cq9),
     "CQ10": ("If we use vendor X, who does it share or sell data with, which data, for what purposes?",
              "Neo4j", cq10),
     "CQ11": ("Does vendor X allow AI training on customer data, and can it be turned off?", "Neo4j", cq11),
@@ -531,6 +654,9 @@ def main():
     parser.add_argument("--other", default="tiktok", help="second service for CQ6")
     parser.add_argument("--by-region", action="store_true", help="CQ6: compare one service's regional policies")
     parser.add_argument("--text", default="large language models", help="claim wording to look up for CQ15")
+    parser.add_argument("--law", default="GDPR", help="CQ7: law to check a policy against (GDPR, CCPA, DPDP)")
+    parser.add_argument("--from-law", default="CCPA", help="CQ9: the law the policy already meets")
+    parser.add_argument("--to-law", default="DPDP", help="CQ9: the law to launch under")
     parser.add_argument("--explain", action="store_true", help="print the queries used")
     args = parser.parse_args()
 

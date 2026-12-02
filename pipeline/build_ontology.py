@@ -55,6 +55,7 @@ SCHEMES = {
     "role": ("RoleScheme", "Roles"),
     "right": ("RightScheme", "Rights"),
     "control": ("ControlScheme", "Controls"),
+    "requirement": ("RequirementScheme", "Disclosure requirements"),
 }
 
 # Taxonomy stage: child -> list of broader concepts (by vocabulary ID).
@@ -162,6 +163,7 @@ def add_schema(g):
         ("supportedBy", "Flow", "Statement"),
         ("appliesIn", "Law", "Jurisdiction"),
         ("grantsRight", "Law", None),         # -> concept in RightScheme
+        ("requiresDisclosure", "Law", None),  # -> concept in RequirementScheme
         ("rightConcerns", None, None),        # right concept -> concept it concerns
         ("definedIn", None, "Law"),           # law-specific concept -> the law
     ]
@@ -267,6 +269,13 @@ def add_vocabulary(g, rows):
             g.add((PL[SCHEMES[r["facet"]][0]], SKOS.hasTopConcept, C[r["id"]]))
 
 
+def add_requirements(g, rows):
+    """Each law-specific disclosure requirement is linked to the law that imposes it."""
+    for r in rows:
+        if r["facet"] == "requirement" and r["context"] in LAWS:
+            g.add((PL[r["context"]], PL.requiresDisclosure, C[r["id"]]))
+
+
 def add_laws(g, ids):
     for law, (name, jur, jur_label) in LAWS.items():
         g.add((PL[law], RDF.type, OWL.NamedIndividual))
@@ -332,6 +341,7 @@ def main():
     add_schema(g)
     add_vocabulary(g, rows)
     add_laws(g, ids)
+    add_requirements(g, rows)
     add_defined_class(g, "AITrainingFlow", "AI training flow",
                       "A flow stating that data IS used for AI model training.", "PL-012", PL.Does)
     add_defined_class(g, "PossibleAITrainingFlow", "Possible AI training flow",

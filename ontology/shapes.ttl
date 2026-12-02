@@ -69,6 +69,17 @@ pl:ConceptShape a sh:NodeShape ;
             SELECT $this WHERE {
               $this <http://www.w3.org/2004/02/skos/core#inScheme> <https://privacylens.example.org/ontology#RightScheme> .
               FILTER NOT EXISTS { ?law <https://privacylens.example.org/ontology#grantsRight> $this }
+            }""" ] ;
+    sh:sparql [ a sh:SPARQLConstraint ;
+        sh:message "A law-specific disclosure requirement must be imposed by a law and map to a disclosure topic." ;
+        sh:select """
+            SELECT $this WHERE {
+              $this <http://www.w3.org/2004/02/skos/core#inScheme> <https://privacylens.example.org/ontology#RequirementScheme> ;
+                    <https://privacylens.example.org/ontology#definedIn> ?law .
+              FILTER NOT EXISTS {
+                ?law <https://privacylens.example.org/ontology#requiresDisclosure> $this .
+                $this <http://www.w3.org/2004/02/skos/core#closeMatch> ?topic .
+              }
             }""" ] .
 
 # ---------------------------------------------------------------- disclosure gaps (warnings)
