@@ -124,3 +124,59 @@ pl:ShareRecipientShape a sh:NodeShape ;
               FILTER NOT EXISTS { $this <https://privacylens.example.org/ontology#recipientCategory> ?category }
               FILTER NOT EXISTS { $this <https://privacylens.example.org/ontology#recipient> ?organisation }
             }""" ] .
+
+# ---------------------------------------------------------------- likely extraction errors (warnings)
+# Text checks on the source sentence, for error types found in the hand-checked precision
+# sample and the purpose-inference sample. XPath regex has no \b, so word edges are written
+# as spaces or [^a-z]. Matches are flags for review, not proof of an error.
+
+pl:UserRightAsCollectShape a sh:NodeShape ;
+    sh:targetClass pl:Flow ;
+    sh:severity sh:Warning ;
+    sh:sparql [ a sh:SPARQLConstraint ;
+        sh:message "Likely not a practice: the sentence describes a user right, not a data practice." ;
+        sh:select """
+            SELECT $this WHERE {
+              $this <https://privacylens.example.org/ontology#supportedBy> ?s .
+              ?s <https://privacylens.example.org/ontology#text> ?t .
+              FILTER REGEX(?t, "(^|[^a-z])(you can (ask|request|edit|delete|access|download|correct|update|review)|you have (the|a) right|you may (ask|request)|withdraw your consent)", "i")
+            }""" ] .
+
+pl:ScopeSentenceShape a sh:NodeShape ;
+    sh:targetClass pl:Flow ;
+    sh:severity sh:Warning ;
+    sh:sparql [ a sh:SPARQLConstraint ;
+        sh:message "Likely not a practice: the sentence describes the policy itself." ;
+        sh:select """
+            SELECT $this WHERE {
+              $this <https://privacylens.example.org/ontology#supportedBy> ?s .
+              ?s <https://privacylens.example.org/ontology#text> ?t .
+              FILTER REGEX(?t, "this (privacy )?(policy|notice|statement) (describes|explains|applies|sets out)|in this (privacy )?(policy|notice),? we (list|describe|explain)|we list the kinds", "i")
+            }""" ] .
+
+pl:ReversedDirectionShape a sh:NodeShape ;
+    sh:targetClass pl:Flow ;
+    sh:severity sh:Warning ;
+    sh:sparql [ a sh:SPARQLConstraint ;
+        sh:message "Possible reversed direction: the sentence says data comes to the company, but the flow says it is shared or sold." ;
+        sh:select """
+            SELECT $this WHERE {
+              $this <https://privacylens.example.org/ontology#hasAction> ?action ;
+                    <https://privacylens.example.org/ontology#supportedBy> ?s .
+              FILTER (?action IN (<https://privacylens.example.org/concept/PL-015>, <https://privacylens.example.org/concept/PL-016>))
+              ?s <https://privacylens.example.org/ontology#text> ?t .
+              FILTER REGEX(?t, "(share|shares|send|sends|provide|provides|give|gives|disclose|discloses)[^.]{0,80} (with|to) us([^a-z]|$)|(^|[^a-z])we( may)? (receive|obtain|get|collect)[^.]{0,80}from ", "i")
+            }""" ] .
+
+pl:LostNegationShape a sh:NodeShape ;
+    sh:targetClass pl:Flow ;
+    sh:severity sh:Warning ;
+    sh:sparql [ a sh:SPARQLConstraint ;
+        sh:message "Possible lost negation: the sentence says 'does not', but the flow's certainty is 'does'." ;
+        sh:select """
+            SELECT $this WHERE {
+              $this <https://privacylens.example.org/ontology#hasCertainty> <https://privacylens.example.org/ontology#Does> ;
+                    <https://privacylens.example.org/ontology#supportedBy> ?s .
+              ?s <https://privacylens.example.org/ontology#text> ?t .
+              FILTER REGEX(?t, "(do|does|will) not (collect|share|sell|use|process|perform|train|disclose)|not ([a-z]+ ){0,6}be (used|shared|sold|collected)|(^|[^a-z])never (collect|share|sell|use)", "i")
+            }""" ] .

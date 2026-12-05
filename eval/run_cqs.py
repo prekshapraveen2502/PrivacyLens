@@ -36,7 +36,26 @@ PREFIX dcterms: <http://purl.org/dc/terms/>
 
 # ---------------------------------------------------------------- store helpers
 
+_LOCAL_GRAPH = None
+
+
+def _local_sparql(query):
+    """Run SPARQL in-process with rdflib over ontology/privacylens.ttl (no GraphDB server).
+    Used by the hosted app; same queries, same result format as GraphDB."""
+    global _LOCAL_GRAPH
+    if _LOCAL_GRAPH is None:
+        from rdflib import Graph
+        _LOCAL_GRAPH = Graph().parse(ROOT / "ontology" / "privacylens.ttl", format="turtle")
+    rows = []
+    for row in _LOCAL_GRAPH.query(PREFIXES + query):
+        rows.append({k: str(v) for k, v in row.asdict().items() if v is not None})
+    return rows
+
+
 def sparql(query):
+    """GraphDB by default; set PRIVACYLENS_SPARQL=local to run in-process (hosted app)."""
+    if os.getenv("PRIVACYLENS_SPARQL", "").lower() == "local":
+        return _local_sparql(query)
     base = os.getenv("GRAPHDB_URL", "http://localhost:7200")
     repo = os.getenv("GRAPHDB_REPO", "privacylens")
     r = requests.post(f"{base}/repositories/{repo}", data={"query": PREFIXES + query},
@@ -53,11 +72,17 @@ def concepts_under(concept_id, include_self=True):
     return rows
 
 
+SHOW_HOOK = None  # the web app sets this to render tables itself instead of printing them
+
+
 def show(rows, columns):
     if not rows:
         print("    (no results)")
         return
     rows = [{k: ", ".join(map(str, v)) if isinstance(v, list) else v for k, v in r.items()} for r in rows]
+    if SHOW_HOOK:
+        SHOW_HOOK(rows, columns)
+        return
     widths = {c: min(max(len(c), *(len(str(r[c])) for r in rows)), 90) for c in columns}
     print("    " + "  ".join(c.ljust(widths[c]) for c in columns))
     print("    " + "  ".join("-" * widths[c] for c in columns))

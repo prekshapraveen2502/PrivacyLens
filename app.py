@@ -33,7 +33,7 @@ INK, MUTED, PAPER, LINE, TEAL, MARK = "#1E2A3B", "#5B6575", "#FBFBF9", "#E3E5E8"
 st.markdown(f"""
 <style>
 @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap');
-html, body, [class*="st-"], .stMarkdown, .stTextInput, .stSelectbox, button {{
+.stApp, .stMarkdown p, .stMarkdown li, label, input, textarea, .stButton button p {{
   font-family: 'IBM Plex Sans', system-ui, sans-serif; color: {INK};
 }}
 .stApp {{ background: {PAPER}; }}
@@ -51,6 +51,7 @@ h1, h2, h3 {{ font-family: 'IBM Plex Sans', sans-serif; font-weight: 600; letter
 .stButton button:focus-visible {{ outline: 2px solid {TEAL}; outline-offset: 2px; }}
 pre, code {{ font-size: 0.82rem !important; }}
 section[data-testid="stSidebar"] {{ background: white; border-right: 1px solid {LINE}; }}
+[data-testid="stHeaderActionElements"] {{ display: none; }}
 </style>
 """, unsafe_allow_html=True)
 
@@ -112,14 +113,25 @@ def clean(text):
     return (text or "").replace("(opens in a new window)", "").replace("**", "")
 
 
+def normalise(text):
+    text = clean(text).lower()
+    for a, b in (("‘", "'"), ("’", "'"), ("“", '"'), ("”", '"'), ("…", " "), ("...", " ")):
+        text = text.replace(a, b)
+    return " ".join(text.split())
+
+
 def find_sentence(fragment):
-    """Look a quoted fragment up among the policy sentences in Neo4j."""
-    frag = clean(fragment).strip(" .…").strip()
+    """Look a quoted fragment up among the policy sentences in Neo4j. Matches on the
+    opening words, since the agent often shortens a quote with '...'."""
+    frag = normalise(fragment).strip(" .'\"")
+    head = frag[:70].rsplit(" ", 1)[0] if len(frag) > 70 else frag
     rows = cypher("""
         MATCH (p:Policy)-[:HAS_FLOW]->(:Flow)-[:SUPPORTED_BY]->(st:Statement)
-        WHERE replace(st.text, '(opens in a new window)', '') CONTAINS $frag
+        WITH p, st, toLower(replace(replace(replace(replace(replace(st.text,
+             '(opens in a new window)', ''), '‘', "'"), '’', "'"), '“', '"'), '”', '"')) AS t
+        WHERE t CONTAINS $head
         RETURN DISTINCT st.text AS text, p.id AS policy, p.region AS region,
-               p.collectedOn AS collected LIMIT 1""", frag=frag[:300])
+               p.collectedOn AS collected LIMIT 1""", head=head)
     return rows[0] if rows else None
 
 
@@ -131,8 +143,8 @@ def render_quote(fragment):
                     f'collected {hit["collected"] or "date not recorded"}</p>', unsafe_allow_html=True)
     else:
         st.markdown(f'<p class="pl-quote pl-missing"><mark>{clean(fragment)}</mark></p>'
-                    f'<p class="pl-source">Not found among the policy sentences in the graph. '
-                    f'It may be an ontology label, or the agent may have reworded it.</p>',
+                    f'<p class="pl-source">Couldn\'t match this to a stored policy sentence. '
+                    f'The agent may have reworded it.</p>',
                     unsafe_allow_html=True)
 
 
@@ -143,13 +155,6 @@ def show_answer(turn):
         st.markdown("##### Where this comes from")
         for q in quotes:
             render_quote(q)
-    if turn["calls"]:
-        with st.expander(f"How it found this ({len(turn['calls'])} tool calls)"):
-            for c in turn["calls"]:
-                name = c.get("tool", "?") if isinstance(c, dict) else str(c)
-                args = c.get("arguments", "") if isinstance(c, dict) else ""
-                st.markdown(f"**{name}**")
-                st.code(str(args), language="json")
 
 
 # ---------------------------------------------------------------- pages
@@ -206,12 +211,47 @@ LAWS = ["GDPR", "CCPA", "DPDP"]
 
 
 def run_cq(cq_id, args):
+    """Run a CQ from run_cqs.py, keeping its printed text and its tables in order."""
     rc = cq_module()
     question, stores, fn = rc.CQS[cq_id]
-    buf = io.StringIO()
-    with contextlib.redirect_stdout(buf):
-        fn(neo4j_driver(), args)
-    return buf.getvalue()
+    segments, buf = [], io.StringIO()
+
+    def flush():
+        text = buf.getvalue()
+        if text.strip():
+            segments.append(("text", text))
+        buf.seek(0)
+        buf.truncate()
+
+    def table(rows, columns):
+        flush()
+        segments.append(("table", [{c: r.get(c, "") for c in columns} for r in rows]))
+
+    rc.SHOW_HOOK = table
+    try:
+        with contextlib.redirect_stdout(buf):
+            fn(neo4j_driver(), args)
+    finally:
+        rc.SHOW_HOOK = None
+    flush()
+    return segments
+
+
+def render(segments):
+    import pandas as pd
+    for kind, content in segments:
+        if kind == "table":
+            st.dataframe(pd.DataFrame(content), use_container_width=True, hide_index=True)
+        elif any(k in content for k in ("MATCH ", "SELECT ", "Cypher", "SPARQL")):
+            st.code(content.strip("\n"), language=None)
+        else:
+            for line in content.strip("\n").splitlines():
+                line = line.strip()
+                if line.startswith("- \"") or line.startswith('"'):
+                    st.markdown(f'<p class="pl-quote"><mark>{line.lstrip("- ").strip(chr(34))}</mark></p>',
+                                unsafe_allow_html=True)
+                elif line:
+                    st.markdown(line)
 
 
 def service_picker(label, key, default="uber"):
@@ -259,7 +299,7 @@ def page_cqs():
     if st.button(f"Run {cq_id}", type="primary"):
         with st.spinner(f"Running {cq_id}"):
             try:
-                st.code(run_cq(cq_id, args), language=None)
+                render(run_cq(cq_id, args))
             except Exception as e:
                 st.error(f"{cq_id} could not run: {e}")
 
@@ -277,7 +317,7 @@ def page_compare():
         b = service_picker("Compare with", "cmp_b", default="tiktok")
     if st.button("Compare"):
         args = SimpleNamespace(service=a, other=b, by_region=False, explain=False)
-        st.code(run_cq("CQ6", args), language=None)
+        render(run_cq("CQ6", args))
 
     st.subheader("Check the graph")
     st.markdown("SHACL checks every flow, policy and concept against the rules in `ontology/shapes.ttl`. "

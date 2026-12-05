@@ -43,7 +43,17 @@ CONCEPT_ID = re.compile(r"^PL-\d{3}$")
 
 # ---------------------------------------------------------------- connections
 
+@lru_cache(maxsize=1)
+def _local_graph():
+    from rdflib import Graph
+    return Graph().parse(ROOT / "ontology" / "privacylens.ttl", format="turtle")
+
+
 def _sparql(query):
+    """GraphDB by default; PRIVACYLENS_SPARQL=local runs the same query in-process with rdflib."""
+    if os.getenv("PRIVACYLENS_SPARQL", "").lower() == "local":
+        return [{k: str(v) for k, v in row.asdict().items() if v is not None}
+                for row in _local_graph().query(PREFIXES + query)]
     base = os.getenv("GRAPHDB_URL", "http://localhost:7200")
     repo = os.getenv("GRAPHDB_REPO", "privacylens")
     r = requests.post(f"{base}/repositories/{repo}", data={"query": PREFIXES + query},
@@ -183,38 +193,22 @@ def _compact(row):
     return {k: v for k, v in row.items() if v not in (None, "", [])}
 
 
-def find_flows(service_id=None, action_ids=None, data_ids=None, purpose_ids=None,
-               recipient_ids=None, certainty=None, disclosure_only=False, limit=25):
-    """Data practices matching the filters, each with its exact source sentence.
+def _balanced(rows, limit):
+    """Up to `limit` rows, taken in turn from each service, so a cross-service question
+    sees every service instead of only the first ones alphabetically."""
+    groups = {}
+    for r in rows:
+        groups.setdefault(r.get("service"), []).append(r)
+    out, i = [], 0
+    while len(out) < limit and any(i < len(g) for g in groups.values()):
+        for g in groups.values():
+            if i < len(g) and len(out) < limit:
+                out.append(g[i])
+        i += 1
+    return out
 
-    All filters are optional. Data, purpose and recipient concepts are expanded to include
-    everything below them in the hierarchy, so data_ids=["PL-002"] also finds precise and
-    approximate location. An unknown service_id is an error that lists the known services.
-    disclosure_only=True returns {"shared_or_sold": [...], "other_practices_not_shared_or_sold":
-    [...]}: the second list holds the other practices (use, collect) found for the same filters,
-    so a filter never hides a fact that changes the answer (e.g. "does not sell X, but does
-    use X"). Results are ordered by service and document, with empty fields left out.
-    """
-    # Empty lists or strings mean "no filter" (the LLM often sends [] for unused filters).
-    action_ids, data_ids, purpose_ids, recipient_ids = (
-        ids or None for ids in (action_ids, data_ids, purpose_ids, recipient_ids))
-    service_id, certainty = service_id or None, certainty or None
-    if disclosure_only:
-        everything = find_flows(service_id, None, data_ids, purpose_ids, recipient_ids,
-                                certainty, disclosure_only=False, limit=MAX_ROWS)
-        shared = [r for r in everything if r.get("action") in ("Share", "Sell")]
-        other = [{k: r[k] for k in ("service", "document", "action", "data_type", "purpose",
-                                    "certainty", "sentence") if k in r}
-                 for r in everything if r.get("action") not in ("Share", "Sell")]
-        return {"shared_or_sold": shared[:int(limit)],
-                "other_practices_not_shared_or_sold": other[:10]}
-    for ids in (action_ids, data_ids, purpose_ids, recipient_ids):
-        for i in ids or []:
-            _check_id(i)
-    if service_id and service_id not in _service_ids():
-        raise ValueError(f"Service {service_id!r} is not in the PrivacyLens graph. "
-                         f"Services covered: {', '.join(_service_ids())}.")
-    data_ids, purpose_ids, recipient_ids = map(_expand, (data_ids, purpose_ids, recipient_ids))
+
+def _flow_rows(service_id, action_ids, data_ids, purpose_ids, recipient_ids, certainty):
     rows = _cypher_read('''
         MATCH (s:Service)-[:PUBLISHES]->(p:Policy)-[:HAS_FLOW]->(f:Flow)
         WHERE ($service_id IS NULL OR s.id = $service_id)
@@ -239,10 +233,58 @@ def find_flows(service_id=None, action_ids=None, data_ids=None, purpose_ids=None
                f.excludedRegions AS excluded_regions, f.reviewFlags AS review_flags,
                st.text AS sentence
         ORDER BY service, document
-        LIMIT $limit''', service_id=service_id, action_ids=action_ids, data_ids=data_ids,
-        purpose_ids=purpose_ids, recipient_ids=recipient_ids, certainty=certainty,
-        limit=min(int(limit), MAX_ROWS))
+        LIMIT 3000''', service_id=service_id, action_ids=action_ids, data_ids=data_ids,
+        purpose_ids=purpose_ids, recipient_ids=recipient_ids, certainty=certainty)
     return [_compact(r) for r in rows]
+
+
+def _per_service(rows):
+    counts = {}
+    for r in rows:
+        svc = counts.setdefault(r.get("service"), {})
+        svc[r.get("action")] = svc.get(r.get("action"), 0) + 1
+    return counts
+
+
+def find_flows(service_id=None, action_ids=None, data_ids=None, purpose_ids=None,
+               recipient_ids=None, certainty=None, disclosure_only=False, limit=25):
+    """Data practices matching the filters, each with its exact source sentence.
+
+    All filters are optional. Data, purpose and recipient concepts are expanded to include
+    everything below them in the hierarchy, so data_ids=["PL-002"] also finds precise and
+    approximate location. An unknown service_id is an error that lists the known services.
+    When results exceed `limit`, rows are taken in turn from each service, so no service
+    is left out of a cross-service answer.
+    disclosure_only=True returns {"shared_or_sold": [...], "other_practices_not_shared_or_sold":
+    [...], "matches_per_service": {...}}: selling statements come first, the second list holds
+    other practices (use, collect) for the same filters, and matches_per_service counts every
+    match by service and action, including rows not shown.
+    """
+    # Empty lists or strings mean "no filter" (the LLM often sends [] for unused filters).
+    action_ids, data_ids, purpose_ids, recipient_ids = (
+        ids or None for ids in (action_ids, data_ids, purpose_ids, recipient_ids))
+    service_id, certainty = service_id or None, certainty or None
+    for ids in (action_ids, data_ids, purpose_ids, recipient_ids):
+        for i in ids or []:
+            _check_id(i)
+    if service_id and service_id not in _service_ids():
+        raise ValueError(f"Service {service_id!r} is not in the PrivacyLens graph. "
+                         f"Services covered: {', '.join(_service_ids())}.")
+    data_ids, purpose_ids, recipient_ids = map(_expand, (data_ids, purpose_ids, recipient_ids))
+    limit = max(1, min(int(limit), MAX_ROWS))
+
+    if disclosure_only:
+        rows = _flow_rows(service_id, None, data_ids, purpose_ids, recipient_ids, certainty)
+        shared = [r for r in rows if r.get("action") in ("Share", "Sell")]
+        shared.sort(key=lambda r: (r.get("service", ""), r.get("action") != "Sell"))
+        other = [{k: r[k] for k in ("service", "document", "action", "data_type", "purpose",
+                                    "certainty", "sentence") if k in r}
+                 for r in rows if r.get("action") not in ("Share", "Sell")]
+        return {"shared_or_sold": _balanced(shared, limit),
+                "other_practices_not_shared_or_sold": _balanced(other, 10),
+                "matches_per_service": _per_service(shared)}
+    rows = _flow_rows(service_id, action_ids, data_ids, purpose_ids, recipient_ids, certainty)
+    return _balanced(rows, limit)
 
 
 WRITE_WORDS = re.compile(
