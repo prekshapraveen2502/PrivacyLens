@@ -1,0 +1,136 @@
+##############################################################################
+# 1. EVIDENCE FOR HELD-OUT QUESTIONS
+##############################################################################
+
+=== LinkedIn + AI model training  (0 flows) ===
+
+=== Device identifiers shared or sold (all services)  (10 flows) ===
+- LinkedIn | action: Share | data: Device identifier | purpose: Advertising | recipient: Advertising partner | does
+    "We do not share your personal data with any non-Affiliated third-party advertisers or ad networks except for: (i) hashed IDs or device identifiers (to the extent they are personal data in some countries); (ii) with your separate permission "
+- LinkedIn | action: Share | data: Device identifier | purpose: Advertising | recipient: Advertising partner | may
+    "However, if you view or click on an ad on or off our Services, the ad provider will get a signal that someone visited the page that displayed the ad, and they may, through the use of mechanisms such as cookies, determine it is you."
+- Meta (Facebook/Instagram) | action: Share | data: Device identifier | purpose: Service provision | recipient: Third party | does
+    "Depending on how you interact with them, they receive:"
+- Meta (Facebook/Instagram) | action: Share | data: Device identifier | purpose: Service provision | recipient: Third party | does
+    "Partners[2] also share information like your email address, cookies[20] and advertising device ID with us."
+- X | action: Share | data: Device identifier | purpose: - | recipient: Third party | does
+    "Our ad and business partners share information with us such as browser cookie IDs, X-generated identifiers, mobile device IDs, hashed user information like email addresses, demographic or interest data, and content viewed or actions taken o"
+- TikTok | action: Share | data: Device identifier | purpose: - | recipient: Third party | may
+    "For example, we may provide information (such as your IP address) to law enforcement in the event of an emergency where someone’s life or safety is at risk,"
+- Zoom | action: Share | data: Device identifier | purpose: Service provision | recipient: Third party | may
+    "- Product Usage: Information about how users and their devices interact with their account, which may include who sent messages to their users in chat, email addresses, IP addresses, device information, and other information about who joine"
+- Spotify | action: Share | data: Device identifier | purpose: Service provision | recipient: Third party | does
+    "| Podcast Hosting Platforms |  | Hosting platforms host podcasts so that they can deliver them to you. We disclose certain data, such as your IP address, to the podcast hosting platforms when you play a podcast. We also allow you to stream "
+- Uber | action: Share | data: Device identifier | purpose: Research and development | recipient: Advertising partner | does
+    "For example, we share audience lists with ad and marketing publishers in which users are identified by limited data points (e.g., mobile advertising ID, hashed email, name) and grouped based on inferred interests and characteristics."
+- Uber | action: Share | data: Device identifier | purpose: Advertising | recipient: Advertising partner | does
+    "We share data - including advertising or device identifier, hashed email address, approximate location, current trip or order information, and ad interaction data - with these intermediaries to enable their services and for such other purpo"
+
+=== Zoom + contact information  (14 flows) ===
+- Zoom | action: Collect | data: Contact information | purpose: - | recipient: - | may
+    "- Account Information: Information associated with an account that licenses Zoom products and services, which may include administrator name, contact information, account ID, billing and transaction information, and account plan information"
+- Zoom | action: Collect | data: Contact information | purpose: - | recipient: - | may
+    "- Profile and Participant Information: Information associated with the Zoom profile of a user who uses Zoom products and services under a licensed account or that is provided by an unlicensed participant joining a meeting, which may include"
+- Zoom | action: Collect | data: Contact information | purpose: - | recipient: - | may
+    "- Contact Information: Contact information added by accounts and/or their licensed end users to create contact lists on Zoom products and services, which may include contact information a user integrates from a third-party app, or provided "
+- Zoom | action: Collect | data: Contact information | purpose: - | recipient: - | may
+    "- Registration Information: Information provided when registering for a Zoom meeting, webinar, Zoom Room, or recording, which may include name and contact information, responses to registration questions, and other registration information "
+- Zoom | action: Collect | data: Contact information | purpose: Service provision | recipient: - | does
+    "In all cases, Zoom does have access to email metadata used for basic email delivery—specifically, email addresses in the from, to, cc, and bcc fields, time, mimeID, and the number and size of attachments."
+- Zoom | action: Use | data: Contact information | purpose: Service provision | recipient: - | does
+    "Information about, and contents of, your communications with Zoom, including relating to support questions, website virtual chats, your account, feedback provided by users to Zoom about Zoom’s products and services (which is owned by Zoom),"
+- Zoom | action: Collect | data: Contact information | purpose: Service provision | recipient: Third party | does
+    "Zoom obtains information about account owners and their users from third-party companies, such as market data enrichment services, including information about an account owner’s company size or industry, contact information, or activity of "
+- Zoom | action: Use | data: Contact information | purpose: Service provision | recipient: - | may
+    "Zoom also uses personal data to determine what products and services may be available in your location, and uses personal data, including contact information, to route invitations, messages, or Zoom Emails to recipients when users send or r"
+- Zoom | action: Share | data: Contact information | purpose: Service provision | recipient: Third party | may
+    "- Product Usage: Information about how users and their devices interact with their account, which may include who sent messages to their users in chat, email addresses, IP addresses, device information, and other information about who joine"
+- Zoom | action: Share | data: Contact information | purpose: Service provision | recipient: Third party | may
+    "- Participant List: Information about the participants in a Zoom meeting, webinar, or chat, which may include name, display name, email address, phone number, and participant or user ID."
+- Zoom | action: Share | data: Contact information | purpose: Service provision | recipient: Third party | does
+    "- In addition, account owners can see information about who provided responses to their polls, Q&A, or post-meeting or webinar feedback requests, including name and contact information, together with the responses or feedback, unless respon"
+- Zoom | action: Collect | data: Contact information | purpose: - | recipient: - | may
+    "Zoom may collect, or process on behalf of our customers, the following categories of personal data, as described above, in the “What Personal Data Do We Receive?”; section: identifiers (such as in Account Information, Profile and Participan"
+- Zoom | action: Sell | data: Contact information | purpose: - | recipient: - | may
+    "- Clarify that this Privacy Statement does not cover sales of business contact data, which may occur through our Zoom Common Room offering (see the Zoom Common Room Privacy Statement for details)."
+- Zoom | action: Collect | data: Contact information | purpose: Service provision | recipient: - | may
+    "12.8 Billing Communications. You agree that Zoom may contact you via email or otherwise at any time with information relevant to your use of the Services, including billing communications, regardless of whether you have opted out of receivi"
+
+=== Zoom + sell (any data)  (3 flows) ===
+- Zoom | action: Sell | data: Personal data | purpose: Advertising | recipient: Advertising partner | may
+    "Zoom may permit advertising and analytics services that are intended to deliver advertising to you and/or analyze your interactions, based on your interactions with our website or app which may constitute a “sale” or “sharing” of data for t"
+- Zoom | action: Sell | data: Personal data | purpose: - | recipient: - | does_not
+    "We do not sell your personal data governed by this Privacy Statement in the conventional sense."
+- Zoom | action: Sell | data: Contact information | purpose: - | recipient: - | may
+    "- Clarify that this Privacy Statement does not cover sales of business contact data, which may occur through our Zoom Common Room offering (see the Zoom Common Room Privacy Statement for details)."
+
+=== TikTok + 'may' statements  (48 flows) ===
+- TikTok | action: Collect | data: User content | purpose: Research and development | recipient: - | may
+    "We may collect user content through pre-uploading at the time of creation, import, or upload, regardless of whether you choose to save or publish that user content, for example, to recommend audio options, provide an effect, generate captio"
+- TikTok | action: Use | data: Personal data | purpose: Service provision | recipient: - | may
+    "In other situations, we may process your financial information in order to provide you the goods or services you request from us; your driver’s license number in order to verify your identity; and information from users under the relevant a"
+- TikTok | action: Collect | data: Precise location | purpose: - | recipient: - | may
+    "We may also collect precise location data, depending on your settings and as explained below."
+- TikTok | action: Collect | data: Sensitive personal data | purpose: Service provision | recipient: - | may
+    "We may collect biometric identifiers and biometric information as defined under US laws, such as faceprints and voiceprints, from your user content."
+- TikTok | action: Collect | data: Personal data | purpose: Service provision | recipient: - | may
+    "Metadata may also include information, such as your username, that enables your user content to be traced back to your account by other users."
+- TikTok | action: Collect | data: Personal data | purpose: Service provision | recipient: Third party | may
+    "If you choose to sign up or log in to the Services using, or link your TikTok account to, a third-party service, we may collect information from the third-party service, such as your public profile information and email."
+- TikTok | action: Collect | data: Personal data | purpose: Service provision | recipient: Third party | may
+    "We may receive information about you from others, such as where you are included or mentioned in user content, messages, in a complaint, appeal, request or feedback submitted to us, or if your contact information is provided to us."
+- TikTok | action: Collect | data: Personal data | purpose: Service provision | recipient: Third party | may
+    "We may also collect or receive information about you from professional organizations, businesses, government authorities, and others, including publicly-available sources."
+- TikTok | action: Use | data: User content | purpose: Marketing | recipient: - | may
+    "- We may also use user content as part of our marketing campaigns, with your permission."
+- TikTok | action: Use | data: Personal data | purpose: Service provision | recipient: - | may
+    "- To verify your identity or age in order to use certain features, such as livestream or verified accounts or in other instances where verification may be required."
+- TikTok | action: Share | data: Personal data | purpose: Service provision | recipient: Third party | may
+    "- Payment processors and transaction fulfillment providers, who may receive certain Information You Provide, Automatically Collected Information, and Information From Other Sources, including, in particular, the following third-party paymen"
+- TikTok | action: Share | data: Personal data | purpose: Service provision | recipient: Third party | may
+    "- Customer and technical support providers, who may receive certain Information You Provide, Automatically Collected Information, and Information From Other Sources."
+- TikTok | action: Share | data: Personal data | purpose: Service provision | recipient: Advertising partner | may
+    "- Advertising, marketing, and analytics partners, who may receive certain Information You Provide, Automatically Collected Information, and Information From Other Sources for the purpose of providing their services."
+- TikTok | action: Share | data: Personal data | purpose: Research and development | recipient: Third party | may
+    "- Users of our analytics services, who may receive aggregated statistics and insights to understand user engagement."
+- TikTok | action: Share | data: Usage data | purpose: Research and development | recipient: Third party | may
+    "For example, creators, advertisers and sellers can receive information about the number of views, likes, comments and shares of their content, as well as information to understand their followers, buyers and the audience of their content."
+
+=== Sensitive personal data, shared or sold (all services)  (0 flows) ===
+
+=== Any kind of location data, by service (counts) ===
+- LinkedIn: Approximate location = 2
+- LinkedIn: Location data = 1
+- LinkedIn: Precise location = 2
+- Meta (Facebook/Instagram): Approximate location = 11
+- Meta (Facebook/Instagram): Location data = 8
+- Meta (Facebook/Instagram): Precise location = 10
+- OpenAI (ChatGPT): Approximate location = 2
+- OpenAI (ChatGPT): Location data = 1
+- OpenAI (ChatGPT): Precise location = 3
+- Spotify: Approximate location = 2
+- Spotify: Location data = 2
+- Spotify: Precise location = 2
+- TikTok: Approximate location = 2
+- TikTok: Location data = 2
+- TikTok: Precise location = 2
+- Uber: Approximate location = 2
+- Uber: Location data = 8
+- X: Location data = 3
+- X: Precise location = 1
+- Zoom: Approximate location = 1
+
+# 2. Exported 1189 flows to /Users/prekshapraveen/Documents/PrivacyLens.nosync/eval/flows.csv
+
+##############################################################################
+# 3. METRICS FROM THE GRAPH
+##############################################################################
+Generic only ('Personal data' and nothing more specific): 605/1189 = 50.9%
+Location flows: 67 in total; 25 labeled 'Location data' itself; 42 (63%) found only through the hierarchy (precise/approximate location)
+Certainty: does 923 (77.6%), may 242 (20.4%), does_not 24 (2.0%)
+
+##############################################################################
+# 4. CONCEPT LABELS
+##############################################################################
+Concept properties: ['id', 'label', 'facet', 'context', 'iri']
+AI model training, Advertising, Advertising partner, Approximate location, Business (CCPA), Collect, Consumer (CCPA), Contact information, Controller (GDPR), Data Fiduciary (DPDP), Data Principal (DPDP), Data controller, Data subject, Data subject (GDPR), Device identifier, Location data, Marketing, Opt-out, Personal data, Personal data (DPDP), Personal data (GDPR), Personal information (CCPA), Precise location, Research and development, Right to object, Right to opt out of sale or sharing, Sale (CCPA), Sell, Sensitive personal data, Sensitive personal information (CCPA), Service provision, Share, Sharing (CCPA), Special categories of personal data (GDPR), Third party, Usage data, Use, User content
