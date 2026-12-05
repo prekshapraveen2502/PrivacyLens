@@ -25,3 +25,5 @@ data/extracted/*
 
 # Agent evaluation answers (they quote policy text)
 eval/results/
+eval/flows.csv
+eval/midterm_evidence.txt

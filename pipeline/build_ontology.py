@@ -55,6 +55,7 @@ SCHEMES = {
     "role": ("RoleScheme", "Roles"),
     "right": ("RightScheme", "Rights"),
     "control": ("ControlScheme", "Controls"),
+    "requirement": ("RequirementScheme", "Disclosure requirements"),
 }
 
 # Taxonomy stage: child -> list of broader concepts (by vocabulary ID).
@@ -78,9 +79,32 @@ LAWS = {
     "CCPA": ("California Consumer Privacy Act", "California", "California"),
     "DPDP": ("Digital Personal Data Protection Act, 2023", "India", "India"),
 }
+# rightConcerns: what each right is about. "PL-019" (Opt-out) marks rights that let a
+# person stop or refuse a use of their data; rights with no entry apply to personal
+# data in general.
 RIGHTS = {
-    "PL-020": ("CCPA", ["PL-106", "PL-107"]),  # opt out of Sale (CCPA) and Sharing (CCPA)
-    "PL-021": ("GDPR", ["PL-011"]),            # object, including to marketing
+    # CCPA
+    "PL-020": ("CCPA", ["PL-106", "PL-107", "PL-010", "PL-019"]),  # opt out of sale/sharing (sharing = cross-context ads)
+    "PL-121": ("CCPA", []),                    # know
+    "PL-122": ("CCPA", []),                    # delete
+    "PL-123": ("CCPA", []),                    # correct
+    "PL-124": ("CCPA", ["PL-105", "PL-019"]),  # limit use of sensitive PI
+    "PL-125": ("CCPA", []),                    # non-discrimination
+    # GDPR
+    "PL-021": ("GDPR", ["PL-011", "PL-019"]),  # object, including to marketing
+    "PL-114": ("GDPR", []),                    # access
+    "PL-115": ("GDPR", []),                    # rectification
+    "PL-116": ("GDPR", []),                    # erasure
+    "PL-117": ("GDPR", []),                    # restriction
+    "PL-118": ("GDPR", []),                    # portability
+    "PL-119": ("GDPR", ["PL-019"]),            # withdraw consent
+    "PL-120": ("GDPR", []),                    # automated decision-making
+    # DPDP
+    "PL-126": ("DPDP", []),                    # access information
+    "PL-127": ("DPDP", []),                    # correction and erasure
+    "PL-128": ("DPDP", []),                    # grievance redressal
+    "PL-129": ("DPDP", []),                    # nominate
+    "PL-130": ("DPDP", ["PL-019"]),            # withdraw consent
 }
 
 
@@ -131,7 +155,8 @@ def add_schema(g):
         ("hasFlow", "Policy", "Flow"),
         ("hasAction", "Flow", None),          # -> concept in ActionScheme
         ("concernsData", "Flow", None),       # -> concept in DataTypeScheme
-        ("hasPurpose", "Flow", None),         # -> concept in PurposeScheme
+        ("hasPurpose", "Flow", None),         # -> concept in PurposeScheme (stated in the flow's sentence)
+        ("inferredPurpose", "Flow", None),    # -> purpose inherited from elsewhere in the same policy
         ("recipientCategory", "Flow", None),  # -> concept in RecipientScheme
         ("recipient", "Flow", "Organisation"),
         ("hasCertainty", "Flow", "Certainty"),
@@ -139,6 +164,7 @@ def add_schema(g):
         ("supportedBy", "Flow", "Statement"),
         ("appliesIn", "Law", "Jurisdiction"),
         ("grantsRight", "Law", None),         # -> concept in RightScheme
+        ("requiresDisclosure", "Law", None),  # -> concept in RequirementScheme
         ("rightConcerns", None, None),        # right concept -> concept it concerns
         ("definedIn", None, "Law"),           # law-specific concept -> the law
     ]
@@ -244,6 +270,13 @@ def add_vocabulary(g, rows):
             g.add((PL[SCHEMES[r["facet"]][0]], SKOS.hasTopConcept, C[r["id"]]))
 
 
+def add_requirements(g, rows):
+    """Each law-specific disclosure requirement is linked to the law that imposes it."""
+    for r in rows:
+        if r["facet"] == "requirement" and r["context"] in LAWS:
+            g.add((PL[r["context"]], PL.requiresDisclosure, C[r["id"]]))
+
+
 def add_laws(g, ids):
     for law, (name, jur, jur_label) in LAWS.items():
         g.add((PL[law], RDF.type, OWL.NamedIndividual))
@@ -309,6 +342,7 @@ def main():
     add_schema(g)
     add_vocabulary(g, rows)
     add_laws(g, ids)
+    add_requirements(g, rows)
     add_defined_class(g, "AITrainingFlow", "AI training flow",
                       "A flow stating that data IS used for AI model training.", "PL-012", PL.Does)
     add_defined_class(g, "PossibleAITrainingFlow", "Possible AI training flow",

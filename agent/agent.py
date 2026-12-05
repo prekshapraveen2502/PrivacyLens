@@ -51,6 +51,9 @@ How to work:
   labeled as not sharing or selling.
 - If a result says it was TRUNCATED, results are missing: search again more narrowly
   (e.g. one service at a time) before answering.
+- For questions across services ("which services ..."), check matches_per_service so every
+  service with a match is covered, and for selling questions report each service's Sell
+  statements, including "does not sell".
 - If find_concept finds nothing for the user's words, try a more general word (e.g.
   "content", "location"), or search without the data filter and read the sentences.
 - When reporting several services, say which ones state a practice ("does") and which
@@ -114,8 +117,8 @@ TOOL_SPECS = [
          "recipient_ids": ID_LIST,
          "disclosure_only": {"type": "boolean",
                              "description": ("true = main results are practices where data is shared with "
-                                             "or sold to others; related practices (use, collect) for the "
-                                             "same filters are listed separately")},
+                                             "or sold to others (selling first), with a count of matches per "
+                                             "service; related practices (use, collect) are listed separately")},
          "limit": {"type": "integer", "description": "max rows (default 25, max 50)"}}}},
     {"name": "run_cypher",
      "description": "Run a read-only Cypher query on the Neo4j graph. Call graph_schema first.",
