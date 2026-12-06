@@ -9,3 +9,4 @@ anthropic
 openai
 pandas
 pyshacl
+streamlit
