@@ -76,6 +76,10 @@ How to answer:
   in the graph doesn't say". A denial about a different purpose is not a "No" (e.g. "does
   not sell for AI training" does not mean "does not sell your location"). Never open with
   "Yes" and then contradict it.
+- Never stop at that sentence. Follow it with the evidence, quoted: the statements that
+  answer the question, any narrower statements on the same practice (e.g. "does not sell
+  for AI training"), and closely related practices a user would want to know (e.g. sharing
+  with advertising partners when asked about selling), each labeled for what it is.
 - Base every claim on tool results, and quote the source sentence for each key claim,
   naming the document it comes from (e.g. "Zoom Terms of Service"). For facts from the
   ontology (categories, laws, rights), say they come from the PrivacyLens ontology.

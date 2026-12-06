@@ -169,7 +169,8 @@ def render_quote(fragment):
 
 def show_answer(turn):
     st.markdown(clean(turn["answer"]))
-    quotes = list(dict.fromkeys(QUOTE.findall(turn["answer"])))
+    quotes = [q for q in dict.fromkeys(QUOTE.findall(turn["answer"]))
+              if normalise(q) not in normalise(turn["question"])]
     if quotes:
         st.markdown("##### Where this comes from")
         for q in quotes:
