@@ -348,18 +348,18 @@ def cq15(db, args):
 # ---------------------------------------------------------------- law layer (GraphDB)
 
 RIGHTS_QUERY = """
-SELECT ?law ?lawName ?jurisdiction ?right ?ref (GROUP_CONCAT(DISTINCT ?about; separator=", ") AS ?concerns)
+SELECT ?law ?lawName ?jurisdiction ?right ?note ?about
 WHERE {
   ?l a pl:Law ; rdfs:label ?lawName ; pl:appliesIn ?j ; pl:grantsRight ?r .
   ?j rdfs:label ?jurisdiction .
   ?r skos:prefLabel ?right .
   BIND(STRAFTER(STR(?l), "#") AS ?law)
-  OPTIONAL { ?r skos:note ?note . BIND(STRAFTER(STR(?note), "Legal reference: ") AS ?ref) }
+  OPTIONAL { ?r skos:note ?note }
   OPTIONAL { ?r pl:rightConcerns ?x . ?x skos:prefLabel ?about }
 }
-GROUP BY ?law ?lawName ?jurisdiction ?right ?ref
-ORDER BY ?law ?right
 """
+# No GROUP_CONCAT: rdflib (the hosted app) fails on it over unbound OPTIONAL values,
+# so rows are combined in rights_by_law().
 
 # Which law applies to a policy, from the policy's region.
 REGION_LAWS = {"EEA": ["GDPR"], "US": ["CCPA"], "India": ["DPDP"], "Global": ["GDPR", "CCPA", "DPDP"]}
@@ -368,10 +368,22 @@ REGION_LAWS = {"EEA": ["GDPR"], "US": ["CCPA"], "India": ["DPDP"], "Global": ["G
 def rights_by_law(args):
     explain("SPARQL (GraphDB): every right, the law that grants it, where it applies, what it concerns",
             RIGHTS_QUERY, args.explain)
-    rows = sparql(RIGHTS_QUERY)
-    for r in rows:
-        r.setdefault("ref", "")
-        r["concerns"] = r.get("concerns") or "personal data in general"
+    rights = {}
+    for r in sparql(RIGHTS_QUERY):
+        key = (r["law"], r["right"])
+        row = rights.setdefault(key, {"law": r["law"], "lawName": r["lawName"],
+                                      "jurisdiction": r["jurisdiction"], "right": r["right"],
+                                      "ref": "", "_about": []})
+        if r.get("note"):
+            row["ref"] = r["note"].replace("Legal reference: ", "")
+        if r.get("about") and r["about"] not in row["_about"]:
+            row["_about"].append(r["about"])
+    rows = []
+    for key in sorted(rights):
+        row = rights[key]
+        about = row.pop("_about")
+        row["concerns"] = ", ".join(sorted(about)) or "personal data in general"
+        rows.append(row)
     return rows
 
 

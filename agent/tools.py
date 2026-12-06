@@ -85,18 +85,34 @@ def _check_id(concept_id):
 
 @lru_cache(maxsize=1)
 def _all_concepts():
-    """Every vocabulary concept with its labels and definition (cached; the vocabulary is small)."""
+    """Every vocabulary concept with its labels and definition (cached; the vocabulary is small).
+
+    Alternative labels are combined in Python, not with GROUP_CONCAT: rdflib (used by the
+    hosted app) fails on GROUP_CONCAT over an OPTIONAL value that is unbound."""
     rows = _sparql('''
-        SELECT ?id ?label ?scheme ?definition ?law (GROUP_CONCAT(DISTINCT ?alt; separator="; ") AS ?also_called)
+        SELECT ?id ?label ?scheme ?definition ?law ?alt
         WHERE {
           ?c skos:notation ?id ; skos:prefLabel ?label .
           OPTIONAL { ?c skos:inScheme/skos:prefLabel ?scheme }
           OPTIONAL { ?c skos:definition ?definition }
           OPTIONAL { ?c skos:altLabel ?alt }
           OPTIONAL { ?c pl:definedIn/rdfs:label ?law }
-        }
-        GROUP BY ?id ?label ?scheme ?definition ?law ORDER BY ?id''')
-    return tuple(rows)
+        }''')
+    concepts = {}
+    for r in rows:
+        c = concepts.setdefault(r["id"], {k: r[k] for k in ("id", "label", "scheme", "definition", "law")
+                                          if r.get(k)})
+        c.setdefault("_alts", [])
+        if r.get("alt") and r["alt"] not in c["_alts"]:
+            c["_alts"].append(r["alt"])
+    out = []
+    for cid in sorted(concepts):
+        c = concepts[cid]
+        alts = c.pop("_alts")
+        if alts:
+            c["also_called"] = "; ".join(sorted(alts))
+        out.append(c)
+    return tuple(out)
 
 
 def _whole_words(phrase):
