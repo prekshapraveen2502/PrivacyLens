@@ -7,7 +7,7 @@ PrivacyLens web app.
 Pages
   Ask                   plain-English questions to the agent; every quote is checked against the graph
   Competency questions  run any of the 16 CQs (same code as eval/run_cqs.py)
-  Compare and check     compare two services; validate the whole graph with SHACL
+  Compare services      what two policies say on the questions people ask most
 
 Needs Neo4j and GraphDB running, and OPENAI_API_KEY in .env (for Ask).
 """
@@ -21,6 +21,8 @@ from pathlib import Path
 from types import SimpleNamespace
 
 import streamlit as st
+
+AVATARS = {"user": ":material/person:", "assistant": ":material/policy:"}
 
 ROOT = Path(__file__).resolve().parent
 for sub in ("agent", "eval", "pipeline"):
@@ -39,7 +41,26 @@ except Exception:
     pass  # no secrets file: running locally with .env
 
 # ---------------------------------------------------------------- look and feel
-INK, MUTED, PAPER, LINE, TEAL, MARK = "#1E2A3B", "#5B6575", "#FBFBF9", "#E3E5E8", "#2F6F6A", "#FFE58A"
+INK, MUTED, PAPER, LINE, ACCENT, ACCENT_DARK, ACCENT_SOFT, MARK = (
+    "#1B1F3B", "#5A5F73", "#FAFAFC", "#E4E5EE", "#4F46E5", "#3730A3", "#EEF0FF", "#FFE58A")
+# Sidebar look: "navy" (dark panel) or "tint" (soft indigo panel). Change this one word to switch.
+SIDEBAR = "navy"
+if SIDEBAR == "navy":
+    SIDEBAR_CSS = """
+section[data-testid="stSidebar"] { background: #171A33; border-right: none; }
+section[data-testid="stSidebar"] * { color: #C4C8E4; }
+[data-testid="stSidebarNavLink"] { background: transparent !important; border-radius: 8px; }
+[data-testid="stSidebarNavLink"]:hover { background: rgba(255, 255, 255, 0.07) !important; }
+[data-testid="stSidebarNavLink"][aria-current="page"] { background: rgba(129, 140, 248, 0.22) !important; }
+[data-testid="stSidebarNavLink"][aria-current="page"] * { color: #FFFFFF; }
+"""
+else:
+    SIDEBAR_CSS = """
+section[data-testid="stSidebar"] { background: #EEF0FB; border-right: 1px solid #E0E3F5; }
+[data-testid="stSidebarNavLink"][aria-current="page"] { background: #FFFFFF !important; }
+[data-testid="stSidebarNavLink"][aria-current="page"] * { color: #3730A3; }
+"""
+
 st.markdown(f"""
 <style>
 @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap');
@@ -48,19 +69,38 @@ st.markdown(f"""
 }}
 .stApp {{ background: {PAPER}; }}
 h1, h2, h3 {{ font-family: 'IBM Plex Sans', sans-serif; font-weight: 600; letter-spacing: -0.01em; color: {INK}; }}
-.pl-lede {{ color: {MUTED}; font-size: 1.02rem; max-width: 46rem; margin: -0.4rem 0 1.4rem; }}
+.pl-header {{ padding: 0.25rem 0 1.25rem; border-bottom: 1px solid {LINE}; margin-bottom: 1.5rem; }}
+.pl-brand {{ font-size: 1.35rem; font-weight: 700; letter-spacing: -0.01em; color: {ACCENT}; }}
+.pl-title {{ font-size: 2rem; font-weight: 600; letter-spacing: -0.015em; line-height: 1.2;
+            margin: 0.2rem 0 0.45rem; color: {INK}; }}
+.pl-sub {{ color: {MUTED}; font-size: 1.02rem; line-height: 1.55; max-width: 46rem; margin: 0; }}
+.pl-meta {{ color: #8A909C; font-size: 0.85rem; margin-top: 0.7rem; }}
 .pl-quote {{ font-family: 'Source Serif 4', Georgia, serif; font-size: 1.05rem; line-height: 1.6;
   max-width: 46rem; margin: 0.2rem 0 0.15rem; }}
 .pl-quote mark {{ background: linear-gradient(transparent 12%, {MARK} 12%, {MARK} 88%, transparent 88%);
   color: {INK}; padding: 0 0.15em; }}
 .pl-source {{ color: {MUTED}; font-size: 0.85rem; margin: 0 0 1rem; }}
+.pl-card {{ background: white; border: 1px solid {LINE}; border-radius: 10px; padding: 0.9rem 1.1rem 0.6rem;
+            margin-bottom: 0.6rem; }}
+.pl-topic {{ font-weight: 600; font-size: 1.02rem; margin: 0 0 0.5rem; }}
+.pl-row {{ display: flex; align-items: center; gap: 0.6rem; margin: 0.25rem 0; }}
+.pl-svc {{ min-width: 11rem; color: {MUTED}; }}
+.pl-badge {{ display: inline-block; padding: 0.12rem 0.6rem; border-radius: 999px; font-size: 0.85rem; font-weight: 600; }}
+.pl-yes {{ background: #F8E1DC; color: #9A3B2C; }}
+.pl-may {{ background: #FCEFCF; color: #8A6410; }}
+.pl-no {{ background: #DCEFE9; color: #1F6B57; }}
+.pl-none {{ background: #ECEEF1; color: #5B6575; }}
 .pl-missing mark {{ background: none; border-bottom: 2px dashed #B54A3C; }}
 .pl-missing + .pl-source {{ color: #B54A3C; }}
-.stButton button, .stFormSubmitButton button {{ border-radius: 6px; border: 1px solid {TEAL}; color: {TEAL}; background: white; }}
-.stButton button:hover {{ background: {TEAL}; color: white; border-color: {TEAL}; }}
-.stButton button:focus-visible {{ outline: 2px solid {TEAL}; outline-offset: 2px; }}
+.stButton button, .stFormSubmitButton button {{ border-radius: 8px; border: 1px solid {LINE}; color: {INK};
+  background: white; box-shadow: 0 1px 2px rgba(27, 31, 59, 0.06); }}
+.stButton button:hover {{ background: {ACCENT_SOFT}; color: {ACCENT_DARK}; border-color: {ACCENT}; }}
+.stButton button[kind="primary"] {{ background: {ACCENT}; color: white; border-color: {ACCENT}; }}
+.stButton button[kind="primary"]:hover {{ background: {ACCENT_DARK}; color: white; border-color: {ACCENT_DARK}; }}
+.stButton button[kind="primary"] p {{ color: white; }}
+.stButton button:focus-visible {{ outline: 2px solid {ACCENT}; outline-offset: 2px; }}
 pre, code {{ font-size: 0.82rem !important; }}
-section[data-testid="stSidebar"] {{ background: white; border-right: 1px solid {LINE}; }}
+{SIDEBAR_CSS}
 [data-testid="stHeaderActionElements"] {{ display: none; }}
 </style>
 """, unsafe_allow_html=True)
@@ -109,6 +149,7 @@ def status():
     try:
         out["flows"] = cypher("MATCH (f:Flow) RETURN count(f) AS n")[0]["n"]
         out["services"] = cypher("MATCH (s:Service) RETURN count(s) AS n")[0]["n"]
+        out["policies"] = cypher("MATCH (p:Policy) RETURN count(p) AS n")[0]["n"]
     except Exception as e:
         out["neo4j_error"] = str(e)
     try:
@@ -177,16 +218,77 @@ def show_answer(turn):
             render_quote(q)
 
 
-# ---------------------------------------------------------------- pages
-def page_ask():
-    st.title("Ask about a privacy policy")
-    st.markdown('<p class="pl-lede">Ask in your own words. Every answer is built from policy text in the graph, '
-                'and each quoted sentence is checked against the policy it came from.</p>',
+# ---------------------------------------------------------------- page header
+def page_header(title, subtitle, meta=None):
+    meta_html = f'<div class="pl-meta">{meta}</div>' if meta else ""
+    st.markdown(f'<div class="pl-header"><div class="pl-brand">PrivacyLens</div>'
+                f'<div class="pl-title">{title}</div><p class="pl-sub">{subtitle}</p>{meta_html}</div>',
                 unsafe_allow_html=True)
+
+
+def graph_summary():
+    """One line of counts for the Ask page header, read live from the graph."""
+    s = status()
+    parts = []
+    if "services" in s:
+        parts.append(f"{s['services']} services")
+    if "policies" in s:
+        parts.append(f"{s['policies']} policy documents")
+    if "flows" in s:
+        parts.append(f"{s['flows']:,} data practices")
+    if "concepts" in s:
+        parts.append(f"{s['concepts']} concepts in the ontology")
+    return " · ".join(parts) or None
+
+
+def connection_warnings():
+    s = status()
+    if "neo4j_error" in s:
+        st.error("Can't reach the Neo4j graph. If it's hosted, check that the AuraDB instance is running; "
+                 "locally, start the privacylens instance in Neo4j Desktop.")
+    if "graphdb_error" in s:
+        st.error("Can't query the ontology. Check the PRIVACYLENS_SPARQL setting, "
+                 "or that GraphDB is running at http://localhost:7200.")
+
+
+# ---------------------------------------------------------------- pages
+EXAMPLES = [  # (button label, question sent to the agent)
+    ("Does TikTok collect my phone contacts?",
+     "Does TikTok collect my phone contacts?"),
+    ("Who shares my data with advertisers?",
+     "Which companies share my data with advertisers?"),
+    ("Who shares location for advertising?",
+     "Which services share any kind of location data for advertising?"),
+    ("Can I stop OpenAI training on my data?",
+     "Can I stop OpenAI from using my content to train its models?"),
+]
+
+
+def example_buttons(history):
+    """Example questions in a 2 x 2 grid, so labels never get cut off.
+    Questions already asked are hidden, so the next demo question is always one click away."""
+    asked = {t["question"] for t in history}
+    remaining = [ex for ex in EXAMPLES if ex[1] not in asked]
+    if not remaining:
+        return
+    st.caption("Try one of these" if not history else "Try another")
+    for i in range(0, len(remaining), 2):
+        cols = st.columns(2)
+        for col, (label, question) in zip(cols, remaining[i:i + 2]):
+            if col.button(label, use_container_width=True, key=f"ex_{question}"):
+                st.session_state["pending"] = question
+                st.rerun()
+
+
+def page_ask():
+    page_header("Ask about a privacy policy",
+                "What privacy policies say, and what it means under GDPR, the CCPA and India's DPDP Act. "
+                "Ask in your own words: every quoted sentence is checked against the policy it came from.",
+                meta=graph_summary())
     code = os.getenv("APP_ACCESS_CODE")
     if code and not st.session_state.get("unlocked"):
         st.info("The Ask page uses a paid AI model, so it needs an access code. "
-                "The Competency questions and Compare and check pages are open to everyone.")
+                "The Compare services and Competency questions pages are open to everyone.")
         entered = st.text_input("Access code", type="password")
         if entered:
             if entered == code:
@@ -196,29 +298,18 @@ def page_ask():
                 st.error("That code isn't right.")
         return
     history = st.session_state.setdefault("history", [])
-
-    examples = ["Does Uber sell my personal information to train large language models?",
-                "Which services share any kind of location data for advertising?",
-                "Can I stop OpenAI from using my content to train its models?"]
-    if not history:
-        st.markdown("Try one of these:")
-        cols = st.columns(len(examples))
-        for col, ex in zip(cols, examples):
-            if col.button(ex, use_container_width=True):
-                st.session_state["pending"] = ex
-                st.rerun()
+    question = st.chat_input("Ask about a service's data practices") or st.session_state.pop("pending", None)
 
     for turn in history:
-        with st.chat_message("user"):
+        with st.chat_message("user", avatar=AVATARS["user"]):
             st.markdown(turn["question"])
-        with st.chat_message("assistant"):
+        with st.chat_message("assistant", avatar=AVATARS["assistant"]):
             show_answer(turn)
 
-    question = st.chat_input("Ask about a service's data practices") or st.session_state.pop("pending", None)
     if question:
-        with st.chat_message("user"):
+        with st.chat_message("user", avatar=AVATARS["user"]):
             st.markdown(question)
-        with st.chat_message("assistant"):
+        with st.chat_message("assistant", avatar=AVATARS["assistant"]):
             with st.spinner("Searching the policies"):
                 try:
                     answer, calls = agent_module().ask(question, trace=False)
@@ -228,6 +319,8 @@ def page_ask():
             turn = {"question": question, "answer": answer, "calls": calls}
             show_answer(turn)
         history.append(turn)
+
+    example_buttons(history)
 
     if history and st.button("Clear conversation"):
         st.session_state["history"] = []
@@ -296,9 +389,9 @@ def service_picker(label, key, default="uber"):
 
 def page_cqs():
     rc = cq_module()
-    st.title("Competency questions")
-    st.markdown('<p class="pl-lede">The 16 questions PrivacyLens was built to answer. Each runs real queries '
-                'against Neo4j, GraphDB or the SHACL validator.</p>', unsafe_allow_html=True)
+    page_header("Competency questions",
+                "The 16 questions PrivacyLens was built to answer. Each one runs live queries "
+                "against the Neo4j graph, the RDF ontology or the SHACL validator.")
 
     order = sorted(rc.CQS, key=lambda k: int(k[2:]))
     cq_id = st.selectbox("Question", order, format_func=lambda k: f"{k}: {rc.CQS[k][0]}")
@@ -338,67 +431,99 @@ def page_cqs():
                 st.error(f"{cq_id} could not run: {e}")
 
 
-def page_compare():
-    st.title("Compare and check")
-    st.markdown('<p class="pl-lede">Put two services side by side, or check the whole graph against '
-                'the SHACL rules.</p>', unsafe_allow_html=True)
+# Each topic: (question, find_flows filters, how to read the rows)
+TOPICS = [
+    ("Uses your data to train AI", dict(purpose_ids=["PL-012"]), "practice"),
+    ("Lets you opt out of AI training", dict(purpose_ids=["PL-012"]), "opt_out"),
+    ("Sells your data", dict(action_ids=["PL-016"]), "practice"),
+    ("Shares your data with advertisers", dict(action_ids=["PL-015", "PL-016"], recipient_ids=["PL-018"]), "practice"),
+    ("Shares your location", dict(action_ids=["PL-015", "PL-016"], data_ids=["PL-002"]), "practice"),
+    ("Collects your precise location", dict(action_ids=["PL-014"], data_ids=["PL-003"]), "practice"),
+]
+VERDICT = {"does": ("Yes", "pl-yes"), "may": ("May", "pl-may"), "does_not": ("Says no", "pl-no"),
+           "opt_yes": ("Yes, stated", "pl-no"), "none": ("Not stated", "pl-none")}
 
-    st.subheader("Compare two services")
+
+@st.cache_data(ttl=600, show_spinner=False)
+def topic_rows(service_id, filters):
+    agent_module()
+    import tools
+    rows = tools.find_flows(service_id=service_id, limit=50, **{k: list(v) for k, v in filters})
+    return [r for r in rows if "direction_note" not in r]
+
+
+def verdict(rows, kind):
+    if kind == "opt_out":
+        hits = [r for r in rows if r.get("opt_out") == "yes"]
+        return ("opt_yes", hits) if hits else ("none", [])
+    for level in ("does", "may", "does_not"):
+        hits = [r for r in rows if r.get("certainty") == level]
+        if hits:
+            return level, hits
+    return "none", []
+
+
+def scorecard(a, b):
+    names = {r["id"]: r["name"] for r in services()}
+    for question, filters, kind in TOPICS:
+        results = {svc: verdict(topic_rows(svc, tuple(sorted((k, tuple(v)) for k, v in filters.items()))), kind)
+                   for svc in (a, b)}
+        badges = "".join(
+            f'<div class="pl-row"><span class="pl-svc">{names.get(svc, svc)}</span>'
+            f'<span class="pl-badge {VERDICT[level][1]}">{VERDICT[level][0]}</span></div>'
+            for svc, (level, _) in results.items())
+        st.markdown(f'<div class="pl-card"><p class="pl-topic">{question}</p>{badges}</div>',
+                    unsafe_allow_html=True)
+        if any(hits for _, hits in results.values()):
+            with st.expander(f"Why: {question.lower()}"):
+                for svc, (level, hits) in results.items():
+                    st.markdown(f"**{names.get(svc, svc)}**")
+                    if not hits:
+                        st.caption("The policy text in the graph doesn't address this.")
+                    for r in hits[:2]:
+                        st.markdown(f'<p class="pl-quote"><mark>{clean(r["sentence"])}</mark></p>'
+                                    f'<p class="pl-source">{r["document"]} ({r.get("region", "")})</p>',
+                                    unsafe_allow_html=True)
+    st.caption("Yes = the policy states it · May = the policy says it may happen · "
+               "Says no = the policy denies it · Not stated = nothing in the graph on this. "
+               "Extracted automatically; read the sentences before relying on a verdict.")
+
+
+def page_compare():
+    page_header("Compare two services",
+                "What two policies say on six questions people ask most. "
+                "Open “Why” on any row to read the policy sentences behind it.")
     c1, c2 = st.columns(2)
     with c1:
         a = service_picker("Service", "cmp_a", default="meta")
     with c2:
         b = service_picker("Compare with", "cmp_b", default="tiktok")
-    if st.button("Compare"):
-        args = SimpleNamespace(service=a, other=b, by_region=False, explain=False)
-        render(run_cq("CQ6", args))
+    if st.button("Compare", type="primary"):
+        st.session_state["cmp"] = (a, b)
+    if st.session_state.get("cmp"):
+        a, b = st.session_state["cmp"]
+        with st.spinner("Reading both policies"):
+            scorecard(a, b)
 
-    st.subheader("Check the graph")
-    st.markdown("SHACL checks every flow, policy and concept against the rules in `ontology/shapes.ttl`: "
-                "structural violations, and gaps such as data shared without a stated recipient.")
-    if st.button("Run SHACL validation"):
-        import pandas as pd
-        from validate_shacl import describe, validate
-        ensure_rdf_export()
-        with st.spinner("Checking 1,000+ flows"):
-            try:
-                _, results, data = validate()
-            except SystemExit as e:
-                st.error(str(e))
-                return
-        rows = [{**r, **describe(data, r["focus"])} for r in results]
-        violations = [r for r in rows if r["severity"] == "Violation"]
-        warnings = [r for r in rows if r["severity"] == "Warning"]
-        m1, m2, m3 = st.columns(3)
-        m1.metric("Schema", "Conforms" if not violations else f"{len(violations)} violations")
-        m2.metric("Collected, no purpose anywhere",
-                  sum(1 for r in warnings if r["message"].startswith("Data is collected")))
-        m3.metric("Shared, no recipient stated",
-                  sum(1 for r in warnings if r["message"].startswith("Data is shared")))
-        if warnings:
-            df = pd.DataFrame(warnings)[["service", "policy", "message", "data_types", "sentence"]]
-            st.bar_chart(df["service"].value_counts())
-            pick = st.selectbox("Show warnings for", ["All services"] + sorted(df["service"].unique()))
-            st.dataframe(df if pick == "All services" else df[df["service"] == pick],
-                         use_container_width=True, hide_index=True)
-        for r in violations:
-            st.error(f"{r['message']} ({r['policy']} {r['data_types']})")
 
 
 # ---------------------------------------------------------------- layout
-with st.sidebar:
-    st.markdown("## PrivacyLens")
-    st.caption("What privacy policies say, and what it means under GDPR, the CCPA and India's DPDP Act.")
-    page = st.radio("Go to", ["Ask", "Competency questions", "Compare and check"], label_visibility="collapsed")
-    s = status()
-    st.divider()
-    if "neo4j_error" in s:
-        st.error("Neo4j isn't reachable. Start the privacylens instance in Neo4j Desktop.")
-    else:
-        st.caption(f"{s['flows']:,} data practices from {s['services']} services")
-    if "graphdb_error" in s:
-        st.error("GraphDB isn't reachable. Start GraphDB and check http://localhost:7200.")
-    else:
-        st.caption(f"{s['concepts']} vocabulary concepts in the ontology")
+PAGES = [  # (title, page function, icon, url path)
+    ("Ask", page_ask, ":material/forum:", "ask"),
+    ("Compare services", page_compare, ":material/compare_arrows:", "compare"),
+    ("Competency questions", page_cqs, ":material/fact_check:", "questions"),
+]
 
-{"Ask": page_ask, "Competency questions": page_cqs, "Compare and check": page_compare}[page]()
+connection_warnings()
+
+if hasattr(st, "navigation"):  # Streamlit 1.36+: real navigation links in the sidebar
+    nav = st.navigation([
+        st.Page(fn, title=title, icon=icon, default=True) if n == 0
+        else st.Page(fn, title=title, icon=icon, url_path=path)
+        for n, (title, fn, icon, path) in enumerate(PAGES)
+    ])
+    nav.run()
+else:  # older Streamlit: fall back to the sidebar radio
+    with st.sidebar:
+        choice = st.radio("Go to", [p[0] for p in PAGES], label_visibility="collapsed")
+    dict((title, fn) for title, fn, _, _ in PAGES)[choice]()
