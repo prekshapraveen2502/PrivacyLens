@@ -131,6 +131,16 @@ def find_concept(text, include_law_terms=False):
     inside words such as "details" or "email".
     """
     concepts = [c for c in _all_concepts() if include_law_terms or not c.get("law")]
+    hits = _match_concepts(concepts, text)
+    if not hits:  # plural fallback: "advertisers" -> "advertiser", "recordings" -> "recording"
+        singular = " ".join(w[:-1] if len(w) > 3 and w.endswith("s") else w for w in text.split())
+        if singular != text:
+            hits = _match_concepts(concepts, singular)
+    keys = ("id", "label", "scheme", "also_called", "law")
+    return [{k: c.get(k, "") for k in keys if c.get(k)} for c in hits][:MAX_ROWS]
+
+
+def _match_concepts(concepts, text):
     phrase = _whole_words(text)
     hits = [c for c in concepts
             if phrase.search(c["label"].lower()) or phrase.search(c.get("also_called", "").lower())]
@@ -139,8 +149,7 @@ def find_concept(text, include_law_terms=False):
         hits = [c for c in concepts if words and all(
             w.search(" ".join([c["label"], c.get("also_called", ""), c.get("definition", "")]).lower())
             for w in words)]
-    keys = ("id", "label", "scheme", "also_called", "law")
-    return [{k: c.get(k, "") for k in keys if c.get(k)} for c in hits][:MAX_ROWS]
+    return hits
 
 
 def concepts_under(concept_id):
@@ -251,7 +260,20 @@ def _flow_rows(service_id, action_ids, data_ids, purpose_ids, recipient_ids, cer
         ORDER BY service, document
         LIMIT 3000''', service_id=service_id, action_ids=action_ids, data_ids=data_ids,
         purpose_ids=purpose_ids, recipient_ids=recipient_ids, certainty=certainty)
-    return [_compact(r) for r in rows]
+    out = []
+    for r in rows:
+        r = _compact(r)
+        if r.get("action") in ("Share", "Sell") and INBOUND.search(r.get("sentence", "")):
+            r["direction_note"] = ("the sentence says data comes TO the service from others; "
+                                   "do not report this as the service sharing or selling data")
+        out.append(r)
+    return out
+
+
+# Same pattern as the ReversedDirectionShape SHACL check (ontology/shapes.ttl)
+INBOUND = re.compile(r"(share|shares|send|sends|provide|provides|give|gives|disclose|discloses)[^.]{0,80} "
+                     r"(with|to) us([^a-z]|$)|(^|[^a-z])we( may)? (receive|obtain|get|collect)[^.]{0,80}from ",
+                     re.I)
 
 
 def _per_service(rows):

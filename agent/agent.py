@@ -53,6 +53,10 @@ How to work:
   (e.g. one service at a time) before answering.
 - For questions across services ("which services ..."), search all services in ONE call
   (leave out service_id) and check matches_per_service so every service is covered.
+- For "who shares with advertisers" questions, filter with the Advertising partner
+  recipient or the Advertising purpose, across all services in one call. A result with a
+  direction_note describes data coming TO the service: never report it as the service
+  sharing data.
 - Selling is not sharing. For "who sells / does X sell" questions, call find_flows with
   action_ids set to the Sell concept and no service_id, then report, service by service,
   what each policy says: "does not sell", "may sell" (with the circumstance), or "sells".
