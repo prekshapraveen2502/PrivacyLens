@@ -45,15 +45,19 @@ How to work:
 - Only set filters the question needs. Results include every action and certainty:
   read them. For "does X do Y?" questions a "does_not" result IS the answer ("No: the
   policy says it does not ..."). For questions about sharing or selling data with
-  others, set disclosure_only to true. Its "shared_or_sold" list answers the question;
+  others, set disclosure_only to true. Its "sold" and "shared" lists answer the question;
   "other_practices_not_shared_or_sold" are related practices (for example "does not sell
   it, but does use it") that you should mention when they change the picture, clearly
   labeled as not sharing or selling.
 - If a result says it was TRUNCATED, results are missing: search again more narrowly
   (e.g. one service at a time) before answering.
-- For questions across services ("which services ..."), check matches_per_service so every
-  service with a match is covered, and for selling questions report each service's Sell
-  statements, including "does not sell".
+- For questions across services ("which services ..."), search all services in ONE call
+  (leave out service_id) and check matches_per_service so every service is covered.
+- Selling is not sharing. For "who sells / does X sell" questions, call find_flows with
+  action_ids set to the Sell concept and no service_id, then report, service by service,
+  what each policy says: "does not sell", "may sell" (with the circumstance), or "sells".
+  Services with no Sell statement: say the policy text in the graph doesn't address selling.
+  With disclosure_only, answer selling from the "sold" list and sharing from "shared".
 - If find_concept finds nothing for the user's words, try a more general word (e.g.
   "content", "location"), or search without the data filter and read the sentences.
 - When reporting several services, say which ones state a practice ("does") and which
@@ -66,6 +70,12 @@ How to work:
 - Use run_cypher only when the other tools can't answer; call graph_schema first.
 
 How to answer:
+- Start with ONE short sentence that answers the question and matches the evidence:
+  "Yes" only if a policy states the practice ("does"); "No" only if a policy denies that
+  practice for that data and purpose; "Possibly" for "may"; otherwise "The policy text
+  in the graph doesn't say". A denial about a different purpose is not a "No" (e.g. "does
+  not sell for AI training" does not mean "does not sell your location"). Never open with
+  "Yes" and then contradict it.
 - Base every claim on tool results, and quote the source sentence for each key claim,
   naming the document it comes from (e.g. "Zoom Terms of Service"). For facts from the
   ontology (categories, laws, rights), say they come from the PrivacyLens ontology.
@@ -117,8 +127,8 @@ TOOL_SPECS = [
          "recipient_ids": ID_LIST,
          "disclosure_only": {"type": "boolean",
                              "description": ("true = main results are practices where data is shared with "
-                                             "or sold to others (selling first), with a count of matches per "
-                                             "service; related practices (use, collect) are listed separately")},
+                                             "or sold to others, in separate 'sold' and 'shared' lists, with a count "
+                                             "of matches per service; related practices are listed separately")},
          "limit": {"type": "integer", "description": "max rows (default 25, max 50)"}}}},
     {"name": "run_cypher",
      "description": "Run a read-only Cypher query on the Neo4j graph. Call graph_schema first.",

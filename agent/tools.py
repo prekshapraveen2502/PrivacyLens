@@ -255,10 +255,10 @@ def find_flows(service_id=None, action_ids=None, data_ids=None, purpose_ids=None
     approximate location. An unknown service_id is an error that lists the known services.
     When results exceed `limit`, rows are taken in turn from each service, so no service
     is left out of a cross-service answer.
-    disclosure_only=True returns {"shared_or_sold": [...], "other_practices_not_shared_or_sold":
-    [...], "matches_per_service": {...}}: selling statements come first, the second list holds
-    other practices (use, collect) for the same filters, and matches_per_service counts every
-    match by service and action, including rows not shown.
+    disclosure_only=True returns {"sold": [...], "shared": [...], "other_practices_not_shared_or_sold":
+    [...], "matches_per_service": {...}}: "sold" holds every Sell statement (including "does not
+    sell"), "shared" the sharing statements, the third list other practices (use, collect) for the
+    same filters, and matches_per_service counts every match by service and action.
     """
     # Empty lists or strings mean "no filter" (the LLM often sends [] for unused filters).
     action_ids, data_ids, purpose_ids, recipient_ids = (
@@ -275,14 +275,15 @@ def find_flows(service_id=None, action_ids=None, data_ids=None, purpose_ids=None
 
     if disclosure_only:
         rows = _flow_rows(service_id, None, data_ids, purpose_ids, recipient_ids, certainty)
-        shared = [r for r in rows if r.get("action") in ("Share", "Sell")]
-        shared.sort(key=lambda r: (r.get("service", ""), r.get("action") != "Sell"))
+        sold = [r for r in rows if r.get("action") == "Sell"]
+        shared = [r for r in rows if r.get("action") == "Share"]
         other = [{k: r[k] for k in ("service", "document", "action", "data_type", "purpose",
                                     "certainty", "sentence") if k in r}
                  for r in rows if r.get("action") not in ("Share", "Sell")]
-        return {"shared_or_sold": _balanced(shared, limit),
+        return {"sold": sold[:MAX_ROWS],
+                "shared": _balanced(shared, limit),
                 "other_practices_not_shared_or_sold": _balanced(other, 10),
-                "matches_per_service": _per_service(shared)}
+                "matches_per_service": _per_service(sold + shared)}
     rows = _flow_rows(service_id, action_ids, data_ids, purpose_ids, recipient_ids, certainty)
     return _balanced(rows, limit)
 
