@@ -28,6 +28,16 @@ for sub in ("agent", "eval", "pipeline"):
 
 st.set_page_config(page_title="PrivacyLens", page_icon="🔍", layout="wide")
 
+# On Streamlit Cloud, settings come from the app's secrets; locally they come from .env.
+SETTINGS = ("NEO4J_URI", "NEO4J_USER", "NEO4J_PASSWORD", "OPENAI_API_KEY", "OPENAI_AGENT_MODEL",
+            "PRIVACYLENS_SPARQL", "APP_ACCESS_CODE", "GRAPHDB_URL", "GRAPHDB_REPO")
+try:
+    for key in SETTINGS:
+        if key in st.secrets:
+            os.environ.setdefault(key, str(st.secrets[key]))
+except Exception:
+    pass  # no secrets file: running locally with .env
+
 # ---------------------------------------------------------------- look and feel
 INK, MUTED, PAPER, LINE, TEAL, MARK = "#1E2A3B", "#5B6575", "#FBFBF9", "#E3E5E8", "#2F6F6A", "#FFE58A"
 st.markdown(f"""
@@ -82,6 +92,15 @@ def cq_module():
 
 def cypher(query, **params):
     return [r.data() for r in neo4j_driver().execute_query(query, **params)[0]]
+
+
+@st.cache_resource(show_spinner="Exporting the graph to RDF for SHACL")
+def ensure_rdf_export():
+    """Write data/rdf/flows.ttl from Neo4j once per app start (SHACL, CQ7 and CQ8 need it)."""
+    import export_rdf
+    with contextlib.redirect_stdout(io.StringIO()):
+        export_rdf.main()
+    return True
 
 
 @st.cache_data(ttl=60)
@@ -163,6 +182,18 @@ def page_ask():
     st.markdown('<p class="pl-lede">Ask in your own words. Every answer is built from policy text in the graph, '
                 'and each quoted sentence is checked against the policy it came from.</p>',
                 unsafe_allow_html=True)
+    code = os.getenv("APP_ACCESS_CODE")
+    if code and not st.session_state.get("unlocked"):
+        st.info("The Ask page uses a paid AI model, so it needs an access code. "
+                "The Competency questions and Compare and check pages are open to everyone.")
+        entered = st.text_input("Access code", type="password")
+        if entered:
+            if entered == code:
+                st.session_state["unlocked"] = True
+                st.rerun()
+            else:
+                st.error("That code isn't right.")
+        return
     history = st.session_state.setdefault("history", [])
 
     examples = ["Does Uber sell my personal information to train large language models?",
@@ -297,6 +328,8 @@ def page_cqs():
     args.explain = st.checkbox("Show the queries used")
 
     if st.button(f"Run {cq_id}", type="primary"):
+        if cq_id in ("CQ7", "CQ8"):
+            ensure_rdf_export()
         with st.spinner(f"Running {cq_id}"):
             try:
                 render(run_cq(cq_id, args))
@@ -320,11 +353,12 @@ def page_compare():
         render(run_cq("CQ6", args))
 
     st.subheader("Check the graph")
-    st.markdown("SHACL checks every flow, policy and concept against the rules in `ontology/shapes.ttl`. "
-                "Run `python pipeline/export_rdf.py` first if Neo4j has changed.")
+    st.markdown("SHACL checks every flow, policy and concept against the rules in `ontology/shapes.ttl`: "
+                "structural violations, and gaps such as data shared without a stated recipient.")
     if st.button("Run SHACL validation"):
         import pandas as pd
         from validate_shacl import describe, validate
+        ensure_rdf_export()
         with st.spinner("Checking 1,000+ flows"):
             try:
                 _, results, data = validate()
