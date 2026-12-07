@@ -9,7 +9,7 @@ Writes docs/architecture.png. Run from the repo root:
 from pathlib import Path
 
 from diagrams import Cluster, Diagram, Edge
-from diagrams.generic.database import SQL
+from diagrams.generic.storage import Storage
 from diagrams.onprem.client import Client, Users
 from diagrams.onprem.database import Neo4J
 from diagrams.programming.flowchart import Document, MultipleDocuments
@@ -56,7 +56,7 @@ with Diagram("PrivacyLens: Hybrid Knowledge Graph and Agentic Architecture", fil
 
     with Cluster("4 · Hybrid knowledge graph", graph_attr=style("#E3F3EE")):
         neo4j = Neo4J("Neo4j\nwhat policies say\n(flows + source sentences)")
-        onto = SQL("GraphDB locally · rdflib hosted\nwhat terms mean\n(hierarchy, laws, rights)")
+        onto = Storage("GraphDB locally · rdflib hosted\nwhat terms mean\n(hierarchy, laws, rights)")
         infer = Python("infer_purposes.py\npurposes across sections")
 
     with Cluster("5 · Validation", graph_attr=style("#F4F4F6")):
