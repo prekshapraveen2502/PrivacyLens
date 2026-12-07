@@ -168,22 +168,6 @@ pip install diagrams                     # also needs Graphviz: brew install gra
 python docs/architecture.py              # -> docs/architecture.png
 ```
 
-## Repository structure
-
-| Folder | Contents |
-|---|---|
-| `app.py` | Streamlit web app |
-| `agent/` | Agent (`agent.py`) and its tools (`tools.py`) |
-| `pipeline/` | Collection, ontology build, extraction, certainty rules, loading, purpose inference, RDF export, SHACL validation |
-| `ontology/` | Controlled vocabulary, ontology (Turtle), SHACL shapes |
-| `eval/` | Competency questions, agent evaluation sets and scripts, metrics |
-| `data/` | `manifest.csv` (corpus, URLs, collection dates) and extracted records |
-| `queries/` | Cypher and SPARQL queries |
-| `scripts/` | Setup check and utilities |
-| `docs/` | Learning log (`LEARNING_LOG.md`), competency questions, architecture diagram (`architecture.py`, `architecture.png`) |
-
-Policy texts in `data/policies/` are not committed: they are copyrighted by their publishers.
-
 ## Challenges
 
 - **Quotes that weren't in the policy.** The LLM sometimes returned sentences that don't appear in the source. A quote check rejects those records (57 of 1,383).
