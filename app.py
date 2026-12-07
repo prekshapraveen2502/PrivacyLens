@@ -181,17 +181,23 @@ def normalise(text):
 
 
 def find_sentence(fragment):
-    """Look a quoted fragment up among the policy sentences in Neo4j. Matches on the
-    opening words, since the agent often shortens a quote with '...'."""
-    frag = normalise(fragment).strip(" .'\"")
-    head = frag[:70].rsplit(" ", 1)[0] if len(frag) > 70 else frag
+    """Look a quoted fragment up among the policy sentences in Neo4j. The agent often
+    shortens a quote with '...', so each piece on either side of the '...' must appear
+    in the same stored sentence. Each piece is matched on its opening words."""
+    pieces = []
+    for part in re.split(r"\s*(?:\.\.\.|…)\s*", clean(fragment)):
+        p = normalise(part).strip(" .,;:'\"")
+        if len(p.split()) >= 3:
+            pieces.append(p[:70].rsplit(" ", 1)[0] if len(p) > 70 else p)
+    if not pieces:
+        return None
     rows = cypher("""
         MATCH (p:Policy)-[:HAS_FLOW]->(:Flow)-[:SUPPORTED_BY]->(st:Statement)
         WITH p, st, toLower(replace(replace(replace(replace(replace(st.text,
              '(opens in a new window)', ''), '‘', "'"), '’', "'"), '“', '"'), '”', '"')) AS t
-        WHERE t CONTAINS $head
+        WHERE all(piece IN $pieces WHERE t CONTAINS piece)
         RETURN DISTINCT st.text AS text, p.id AS policy, p.region AS region,
-               p.collectedOn AS collected LIMIT 1""", head=head)
+               p.collectedOn AS collected LIMIT 1""", pieces=pieces)
     return rows[0] if rows else None
 
 
@@ -210,8 +216,11 @@ def render_quote(fragment):
 
 def show_answer(turn):
     st.markdown(clean(turn["answer"]))
+    # Only sentence-length quotes are checked as evidence. A short phrase such as
+    # "your contact information" appears in many policies, so matching it would
+    # attribute it to whichever policy comes first.
     quotes = [q for q in dict.fromkeys(QUOTE.findall(turn["answer"]))
-              if normalise(q) not in normalise(turn["question"])]
+              if normalise(q) not in normalise(turn["question"]) and len(normalise(q).split()) >= 6]
     if quotes:
         st.markdown("##### Where this comes from")
         for q in quotes:
@@ -306,25 +315,32 @@ def page_ask():
         with st.chat_message("assistant", avatar=AVATARS["assistant"]):
             show_answer(turn)
 
+    # Two fixed slots after the history: one for a new turn, one for the example
+    # buttons. Writing the empty `tail` slot before the agent runs clears the old
+    # buttons straight away, so they don't sit faded under the spinner.
+    new_turn = st.container()
+    tail = st.empty()
+
     if question:
-        with st.chat_message("user", avatar=AVATARS["user"]):
-            st.markdown(question)
-        with st.chat_message("assistant", avatar=AVATARS["assistant"]):
-            with st.spinner("Searching the policies"):
-                try:
-                    answer, calls = agent_module().ask(question, trace=False)
-                except Exception as e:
-                    st.error(f"The agent could not answer: {e}. Check that Neo4j, GraphDB and the API key are set up.")
-                    return
-            turn = {"question": question, "answer": answer, "calls": calls}
-            show_answer(turn)
+        with new_turn:
+            with st.chat_message("user", avatar=AVATARS["user"]):
+                st.markdown(question)
+            with st.chat_message("assistant", avatar=AVATARS["assistant"]):
+                with st.spinner("Searching the policies"):
+                    try:
+                        answer, calls = agent_module().ask(question, trace=False)
+                    except Exception as e:
+                        st.error(f"The agent could not answer: {e}. Check that Neo4j, GraphDB and the API key are set up.")
+                        return
+                turn = {"question": question, "answer": answer, "calls": calls}
+                show_answer(turn)
         history.append(turn)
 
-    example_buttons(history)
-
-    if history and st.button("Clear conversation"):
-        st.session_state["history"] = []
-        st.rerun()
+    with tail.container():
+        example_buttons(history)
+        if history and st.button("Clear conversation"):
+            st.session_state["history"] = []
+            st.rerun()
 
 
 # Which inputs each CQ uses
